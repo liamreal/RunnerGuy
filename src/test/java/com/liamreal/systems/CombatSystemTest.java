@@ -44,7 +44,7 @@ class CombatSystemTest {
     }
 
     @Test
-    void damageDamagesOtherEntityWhenThisEntityHasDamageAndOtherHasHealth() {
+    void damage_DamagesOtherEntity_whenThisEntityHasDamageAndOtherHasHealth() {
         when(timeProvider.currentTimeMillis())
                 .thenReturn(
                         0L,  // constructor
@@ -54,7 +54,6 @@ class CombatSystemTest {
         thisEntity.add(new Damage(1));
         Entity otherEntity = new Entity(2);
         otherEntity.add(new Health(50, timeProvider));
-
         CombatSystem combatSystem = new CombatSystem();
 
         combatSystem.damage(thisEntity, otherEntity);
@@ -63,11 +62,10 @@ class CombatSystemTest {
     }
 
     @Test
-    void damageDoesNothingWhenThisEntityDoesNotHaveDamage() {
+    void damage_doesNothing_whenThisEntityDoesNotHaveDamage() {
         Entity thisEntity = new Entity(1);
         Entity otherEntity = new Entity(2);
         otherEntity.add(new Health(50, timeProvider));
-
         CombatSystem combatSystem = new CombatSystem();
 
         combatSystem.damage(thisEntity, otherEntity);
@@ -76,11 +74,10 @@ class CombatSystemTest {
     }
 
     @Test
-    void damageDoesNothingWhenOtherEntityDoesNotHaveHealth() {
+    void damage_doesNothing_whenOtherEntityDoesNotHaveHealth() {
         Entity thisEntity = new Entity(1);
         thisEntity.add(new Damage(1));
         Entity otherEntity = new Entity(2);
-
         CombatSystem combatSystem = new CombatSystem();
 
         combatSystem.damage(thisEntity, otherEntity);
@@ -89,7 +86,7 @@ class CombatSystemTest {
     }
 
     @Test
-    void updateDamagesBothEntitiesWithRequiredComponents() {
+    void update_damagesBothEntities_withRequiredComponents() {
         when(timeProvider.currentTimeMillis())
                 .thenReturn(
                         0L,  // constructor 1
@@ -102,11 +99,9 @@ class CombatSystemTest {
         this.addCollisionComponents(thisEntity);
         Entity otherEntity = this.createEntity(2, 2, 50, timeProvider);
         this.addCollisionComponents(otherEntity);
-
         Collision collision = new Collision(thisEntity, otherEntity);
         List<Collision> collisions = new ArrayList<>();
         collisions.add(collision);
-
         CombatSystem combatSystem = new CombatSystem();
 
         combatSystem.update(collisions);
@@ -120,7 +115,7 @@ class CombatSystemTest {
     // NOTE:    only tests update method for combination thisEntity with Damage + Health and otherEntity with Health ONLY, 
     //          HOWEVER this should cover other case as well since SystemUtils.execute runs both combinations
     @Test
-    void updateDamageOnlyForCollisionCombinationThatHasRequiredComponents() {
+    void update_damagesEntity_whenCombinationHasRequiredComponents() {
         when(timeProvider.currentTimeMillis())
                 .thenReturn(
                         0L,  // constructor 1
@@ -134,23 +129,21 @@ class CombatSystemTest {
         Entity otherEntity = new Entity(2);
         otherEntity.add(new Health(50, timeProvider));
         this.addCollisionComponents(otherEntity);
-
         Collision collision = new Collision(thisEntity, otherEntity);
         List<Collision> collisions = new ArrayList<>();
         collisions.add(collision);
-
         CombatSystem combatSystem = new CombatSystem();
 
-        combatSystem.update(collisions);
+        combatSystem.update(collisions); // run on all collisions (in this case the one with just these 2 entities)
 
-        // both should have health reduced by each others damage, i.e. this health minus other damage, other damage minus this health
+        // only fitting (this.damage, other.health) combination should have gone through because other has no damage to use
         assertEquals(20, thisEntity.get(Health.class).getHealth());
         assertEquals(49, otherEntity.get(Health.class).getHealth());
     }
 
     // this tests 3 entities total, two entities damaging one, and both damage causing to go below zero
     @Test
-    void updateTwoEntitiesDamagingThirdWithHealthGoingBelowZero() {
+    void update_twoEntities_damageThirdEntity_withHealthGoingBelowZero() {
         when(timeProvider.currentTimeMillis())
                 .thenReturn(
                         0L,  // constructor 1
@@ -168,20 +161,20 @@ class CombatSystemTest {
         this.addCollisionComponents(otherEntity);
         Entity thirdEntity = this.createEntity(3, 30, 50, timeProvider);
         this.addCollisionComponents(thirdEntity);
-
         Collision collisionOne = new Collision(thisEntity, otherEntity);
         Collision collisionTwo = new Collision(thirdEntity, otherEntity);
         List<Collision> collisions = new ArrayList<>();
         collisions.add(collisionOne);
         collisions.add(collisionTwo);
-
         CombatSystem combatSystem = new CombatSystem();
 
         combatSystem.update(collisions);
 
-        // both should have health reduced by each others damage, i.e. this health minus other damage, other damage minus this health
-        assertEquals(20, thisEntity.get(Health.class).getHealth());
+        // other was damaged first by this, bringing it below 0 but min is 0, then third damages and again brings below 0 but min is 0
         assertEquals(0, otherEntity.get(Health.class).getHealth());
+
+        // should damage entities that did not have a collision
+        assertEquals(20, thisEntity.get(Health.class).getHealth());
         assertEquals(50, thirdEntity.get(Health.class).getHealth());
     }
 
