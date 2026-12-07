@@ -28,4 +28,18 @@ public class ImageLoaderTest {
     public void testLoadExistingTexture() {
         assertNotNull(ImageLoader.load("src/test/resources/test.png"));
     }
+
+    @Test
+    public void test_loadSameTextures_whenDifferentFiles_returnsTrue() {
+        BufferedImage player = ImageLoader.load("src/test/resources/image/player/player.png");
+        BufferedImage playerSame = ImageLoader.load("src/test/resources/image/player/same_player.png");
+        assertTrue(GraphicsTestHelper.comparePixels(player, playerSame));
+    }
+    @Test
+    public void test_loadDifferentTextures_returnsFalse() {
+        BufferedImage player = ImageLoader.load("src/test/resources/image/player/player.png");
+        BufferedImage playerOther = ImageLoader.load("src/test/resources/image/player/other_player.png");
+        assertFalse(GraphicsTestHelper.comparePixels(player, playerOther));
+    }
+
 }
