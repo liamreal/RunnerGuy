@@ -16,13 +16,19 @@ public class SpriteSheetTest {
     }
 
     @Test
-    public void testCreateSpriteSheetSuccessfully() {
+    public void test_SpriteSheet_returnsValidSpritesheet_correctHeightAndWidth() {
         SpriteSheet spriteSheet = new SpriteSheet(testImage, 64, 32);
         assertEquals(64, spriteSheet.getSpriteWidth());
         assertEquals(32, spriteSheet.getSpriteHeight());
     }
     @Test
-    public void testCreateSpriteSheetNullImageException() {
+    public void test_SpriteSheet_returnsValidSpritesheet_correctImage() {
+        SpriteSheet spriteSheet = new SpriteSheet(testImage, 64, 32);
+        assertNotNull(spriteSheet.getImage());
+        assertTrue(GraphicsTestHelper.comparePixels(testImage, spriteSheet.getImage()));
+    }
+    @Test
+    public void test_SpriteSheet_throwsException_whenNullImage() {
         IllegalArgumentException exception = assertThrows(
             IllegalArgumentException.class,
             () -> new SpriteSheet(null, 64, 32)
@@ -30,7 +36,7 @@ public class SpriteSheetTest {
         assertEquals("SpriteSheet image cannot be null", exception.getMessage());
     }
     @Test
-    public void testCreateSpriteSheetInvalidWidthException() {
+    public void test_SpriteSheet_throwsException_whenInvalidWidth() {
         IllegalArgumentException exception = assertThrows(
             IllegalArgumentException.class,
             () -> new SpriteSheet(testImage, 0, 32)
@@ -38,7 +44,7 @@ public class SpriteSheetTest {
         assertEquals("SpriteSheet must have positive spriteWidth and spriteHeight", exception.getMessage());
     }
     @Test
-    public void testCreateSpriteSheetInvalidHeightException() {
+    public void test_SpriteSheet_throwsException_whenInvalidHeight() {
         IllegalArgumentException exception = assertThrows(
             IllegalArgumentException.class,
             () -> new SpriteSheet(testImage, 32, 0)
@@ -46,7 +52,7 @@ public class SpriteSheetTest {
         assertEquals("SpriteSheet must have positive spriteWidth and spriteHeight", exception.getMessage());
     }
     @Test
-    public void testUpdateImageSuccessfully() {
+    public void test_updateImage_appliesNewImage() {
         SpriteSheet spriteSheet = new SpriteSheet(testImage, 64, 32);
         // ensure original image correct
         assertSame(
@@ -65,5 +71,7 @@ public class SpriteSheetTest {
             newImage,
             spriteSheet.getImage()
         );
+        // new image applied in spritesheet should have same pixels (since it is the same image)
+        assertTrue(GraphicsTestHelper.comparePixels(newImage, spriteSheet.getImage()));
     }
 }
