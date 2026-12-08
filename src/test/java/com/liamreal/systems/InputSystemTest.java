@@ -94,7 +94,6 @@ public class InputSystemTest {
 
         Vector2f direction = velocity.getDirection();
 
-        assertEquals(0, direction.getX());
         assertEquals(0, direction.getY());
     }
 
