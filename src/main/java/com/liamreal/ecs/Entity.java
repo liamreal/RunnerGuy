@@ -5,16 +5,23 @@ import java.util.Map;
 
 public class Entity {
     private final int id;
+    private Tag tag;
     // can add, check if has, and get components based on classes (e.g. if has key Transform.class has Transform object)
     private Map<Class<? extends Component>, Component> components = new HashMap<>();
 
     // entity assigned id on creation
     public Entity(int id) {
+        this(id, Tag.DEFAULT); // default tag
+    }
+    public Entity(int id, Tag tag) {
         this.id = id;
+        this.tag = tag;
     }
 
     // can get entity id (for entity deletion)
     public int getId() { return this.id; }
+    public Tag getTag() { return this.tag; }
+    public void setTag(Tag tag) { this.tag = tag; } // for changing entity tags (can be fun having a player vs another player who is enemy team)
 
     @Override
     public boolean equals(Object obj) {
