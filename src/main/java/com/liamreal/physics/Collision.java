@@ -56,7 +56,7 @@ public class Collision {
         otherCollider.setPosition(otherPosition);
     }
 
-    // for set usage, otherwise treats Collision(1, 2) same as Collision(2, 1)
+    // for set usage, treats Collision(1, 2) same as Collision(2, 1)
     @Override
     public int hashCode() {
         int id1 = this.getThisEntity().getId();
