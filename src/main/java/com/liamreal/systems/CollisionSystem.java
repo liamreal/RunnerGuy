@@ -30,6 +30,7 @@ public class CollisionSystem {
 
     // collision between two entities
     private void collide(Entity thisEntity, Entity otherEntity) {
+		// ADD COLLISION MATRIX if check using CollisionMatrix.isCollide, if false early return, otherwise continue with collision logic
         Collision collision = new Collision(thisEntity, otherEntity);
 		// add to collisions if check for collision is true (otherwise dont add as they did not collide)
         if (collision.check()){ this.addCurrentCollision(collision); }
