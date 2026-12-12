@@ -9,7 +9,7 @@ import com.liamreal.ecs.Tag;
 public class CollisionFilterTest {
 
     @Test
-    void CollisionFilter_hashSame_whenTagOrderDifferent() {
+    void hashSame_whenTagOrderDifferent() {
         // only order is different
         CollisionFilter collisionFilterOne = new CollisionFilter(Tag.DEFAULT, Tag.PLAYER);
         CollisionFilter collisionFilterTwo = new CollisionFilter(Tag.PLAYER, Tag.DEFAULT);
@@ -20,7 +20,7 @@ public class CollisionFilterTest {
 
     // same as above but testing constructor overload
     @Test
-    void CollisionFilter_hashSame_whenEntityOrderDifferent() {
+    void hashSame_whenEntityOrderDifferent() {
         Entity thisEntity = new Entity(0, Tag.DEFAULT);
         Entity otherEntity = new Entity(0, Tag.PLAYER);
         CollisionFilter collisionFilterOne = new CollisionFilter(thisEntity, otherEntity);
