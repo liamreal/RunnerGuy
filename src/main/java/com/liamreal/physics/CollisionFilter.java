@@ -1,5 +1,8 @@
 package com.liamreal.physics;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
 import com.liamreal.ecs.Entity;
 import com.liamreal.ecs.Tag;
 
@@ -16,11 +19,30 @@ public class CollisionFilter {
         this.otherTag = otherTag;
     }
 
+    @Override
+    public String toString() {
+        return String.format("(%s,%s)", thisTag.name(), otherTag.name()); 
+    }
+
     // for hash sets, CollisionFilter(Tag.DEFAULT, Tag.PLAYER) == CollisionFilter(Tag.PLAYER, Tag.DEFAULT)
     @Override
     public int hashCode() {
-        // order-independent hash, adding their integer indices (order) in the Tag enum list
-        return Integer.hashCode(thisTag.ordinal()) + Integer.hashCode(otherTag.ordinal()); 
+        int thisTagOrdinal = thisTag.ordinal(); 
+        int otherTagOrdinal = otherTag.ordinal(); 
+        // sorted list based on ordinal of tag enum as hash
+        return Objects.hash(Math.min(thisTagOrdinal, otherTagOrdinal), Math.max(thisTagOrdinal, otherTagOrdinal));
+    }
+    
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == null) { return false; }
+        if (obj.getClass() != this.getClass()) { return false; }
+        CollisionFilter other = (CollisionFilter) obj;
+        // list for enums ordinals       
+        List<Integer> thisCollisionFilter = new ArrayList<>(List.of(this.thisTag.ordinal(), this.otherTag.ordinal()));
+        List<Integer> otherCollisionFilter = new ArrayList<>(List.of(other.thisTag.ordinal(), other.otherTag.ordinal()));
+        // both same hashcode
+        return thisCollisionFilter.equals(otherCollisionFilter);
     }
 
 }

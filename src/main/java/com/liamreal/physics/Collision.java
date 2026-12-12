@@ -3,6 +3,7 @@ package com.liamreal.physics;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 
 import com.liamreal.components.physics.Collider;
 import com.liamreal.components.physics.Transform;
@@ -56,14 +57,15 @@ public class Collision {
         otherCollider.setPosition(otherPosition);
     }
 
+    // COULD BE PROBLEMATIC SINCE Collision(2, 3) is same as Collision(1, 4)
     // for set usage, treats Collision(1, 2) same as Collision(2, 1)
     @Override
     public int hashCode() {
         int id1 = this.getThisEntity().getId();
         int id2 = this.getOtherEntity().getId();
 
-        // order-independent hash (using addition), by chatgpt
-        return Integer.hashCode(id1) + Integer.hashCode(id2);
+        // sorted list based on id as hash
+        return Objects.hash(Math.min(id1, id2), Math.max(id1, id2));
     }
 
     // for comparing if 2 collisions objects same, just compare entity ids

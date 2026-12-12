@@ -20,7 +20,7 @@ public class Config {
     private int resolutionX = GameDisplay.getDisplayX();
     private int resolutionY = GameDisplay.getDisplayY();
     private List<String> levels;
-    public static final String filePath = "config.json";
+    public static final String filePath = "config/config.json";
 
     private Config() {}
 
@@ -32,7 +32,7 @@ public class Config {
                 // use jackson to map .json file to class fields
                 ObjectMapper mapper = new ObjectMapper();
                 INSTANCE = mapper.readValue(
-                    new File("config.json"), Config.class
+                    new File("config/config.json"), Config.class
                 );
             } catch (IOException e) {
                 e.printStackTrace();

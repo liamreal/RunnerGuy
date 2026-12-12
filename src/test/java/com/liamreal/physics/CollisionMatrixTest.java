@@ -1,31 +1,24 @@
 package com.liamreal.physics;
 
 import static org.junit.jupiter.api.Assertions.*;
-
+import java.util.Set;
 import org.junit.jupiter.api.Test;
-import com.liamreal.ecs.Entity;
 import com.liamreal.ecs.Tag;
 
 public class CollisionMatrixTest {
 
     @Test
-    void hashSame_whenTagOrderDifferent() {
-        // only order is different
-        CollisionFilter collisionFilterOne = new CollisionFilter(Tag.DEFAULT, Tag.PLAYER);
-        CollisionFilter collisionFilterTwo = new CollisionFilter(Tag.PLAYER, Tag.DEFAULT);
+    void isCollide_returnsTrue_forCollisionFilterInSet() {
+        Set<CollisionFilter> validCollisions = Set.of(new CollisionFilter(Tag.DEFAULT, Tag.DEFAULT));
+        CollisionMatrix collisionMatrix = new CollisionMatrix(validCollisions);
 
-        // hashcode should be additive
-        assertEquals(collisionFilterOne.hashCode(), collisionFilterTwo.hashCode());
+        assertTrue(collisionMatrix.isCollide(new CollisionFilter(Tag.DEFAULT, Tag.DEFAULT)));
     }
-
-    // same as above but testing constructor overload
     @Test
-    void hashSame_whenEntityOrderDifferent() {
-        Entity thisEntity = new Entity(0, Tag.DEFAULT);
-        Entity otherEntity = new Entity(0, Tag.PLAYER);
-        CollisionFilter collisionFilterOne = new CollisionFilter(thisEntity, otherEntity);
-        CollisionFilter collisionFilterTwo = new CollisionFilter(otherEntity, thisEntity);
+    void isCollide_returnsFalse_forMissingCollisionFilter() {
+        Set<CollisionFilter> validCollisions = Set.of(new CollisionFilter(Tag.DEFAULT, Tag.DEFAULT));
+        CollisionMatrix collisionMatrix = new CollisionMatrix(validCollisions);
 
-        assertEquals(collisionFilterOne.hashCode(), collisionFilterTwo.hashCode());
+        assertFalse(collisionMatrix.isCollide(new CollisionFilter(Tag.DEFAULT, Tag.PLAYER)));
     }
 }

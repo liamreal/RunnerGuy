@@ -56,6 +56,24 @@ public class CollisionTest {
         assertEquals(otherEntity, collision.getOtherEntity());
     }
 
+    // ==================
+    // === hashCode() ===
+    // ==================
+    
+    @Test
+    void hashCode_notSameWithDifferentEntities_sameAddition() {
+        Entity entity1 = this.createEntity(1);
+        Entity entity2 = this.createEntity(2);
+        Entity entity3 = this.createEntity(3);
+        Entity entity4 = this.createEntity(4);
+
+        Collision collisionOne = new Collision(entity1, entity4);
+        Collision collisionTwo = new Collision(entity2, entity3);
+
+        // hashCode should not be 1 + 4 or 2 + 3 because they obviously overlap (both are 5)
+        assertNotEquals(collisionOne.hashCode(), collisionTwo.hashCode());
+    }
+
     // ===============================
     // === hasRequiredComponents() ===
     // ===============================
