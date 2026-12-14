@@ -23,28 +23,28 @@ public class CollisionMatrix {
 
     // need to figure out how to do constructor overload but with file path
     public CollisionMatrix(String filePath) {
-        // this.filePath = filePath; // update file path
+        this.filePath = filePath; // update file path
 
-        // List<String> collisionMatrixJson;
-        // try
-        // {
-        //     collisionMatrixJson = (new ObjectMapper()).readValue(
-        //         new File(this.filePath),
-        //         new TypeReference<List<String>>() {}
-        //     );
-        // } catch (Exception e) {
-        //     throw new RuntimeException(String.format("%\ns failed to read", filePath););
-        // }
+        List<String> collisionMatrixJson;
+        try
+        {
+            collisionMatrixJson = (new ObjectMapper()).readValue(
+                new File(this.filePath),
+                new TypeReference<List<String>>() {}
+            );
+        } catch (Exception e) {
+            throw new RuntimeException(String.format("%\ns failed to read", filePath));
+        }
         
-        // Set<CollisionFilter> validCollisions = new HashSet<>();
-        // // // add each part to set as enums
-        // // for (String s : collisionMatrixJson) {
-        // //     String[] parts = string.split("-");
-        // //     String part1 = parts[0]; // 004
-        // //     String part2 = parts[1]; // 034556
-        // // }
+        Set<CollisionFilter> validCollisions = new HashSet<>();
+        // add each part to set as enums
+        for (String s : collisionMatrixJson) {
+            String[] parts = s.split("-");
+            String part1 = parts[0]; // 004
+            String part2 = parts[1]; // 034556
+        }
 
-        // this(validCollisions);
+        this.validCollisions = validCollisions;
     }
 
     // consider this to live in CollisionSystem and read json configuration for CollisionFilter pairs to add to set
