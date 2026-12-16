@@ -18,4 +18,14 @@ public enum Tag {
     // ENEMY,
     // ITEM;
 
+    // // something like this -- may required a record
+    // public Tag stringToTag(String tagString) {
+    //     switch (tagString) {
+    //         case DEFAULT.name():
+    //             return Tag.DEFAULT;
+    //         default:
+    //             break;
+    //     }
+    // }
+
 }

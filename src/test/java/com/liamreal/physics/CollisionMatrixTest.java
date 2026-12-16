@@ -3,12 +3,21 @@ package com.liamreal.physics;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.nio.file.Path;
+import java.io.IOException;
 import java.nio.file.Files;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
 import com.liamreal.ecs.Tag;
 
 public class CollisionMatrixTest {
+
+
+    private static Path createTempFile(String json) throws IOException {
+        // simulate collision matrix file
+        Path tempFile = Files.createTempFile("collision_matrix_temp", ".json");
+        Files.writeString(tempFile, json);
+        return tempFile;
+    }
 
     @Test
     void isCollide_returnsTrue_forCollisionFilterInSet() {
@@ -25,18 +34,33 @@ public class CollisionMatrixTest {
         assertFalse(collisionMatrix.isCollide(new CollisionFilter(Tag.DEFAULT, Tag.PLAYER)));
     }
 
+
+    @Test
+    void isCollide_returnsTrue_forDefaultCollisionNotInFile() {
+        // construct collision matrix from json file
+        CollisionMatrix collisionMatrix = new CollisionMatrix(createTempFile("[]"));
+
+        assertTrue(collisionMatrix.isCollide(new CollisionFilter(Tag.PLAYER, Tag.ENEMY)));
+    }
+    
     @Test
     void isCollide_returnsTrue_forCollisionFilterFromFile() {
         String sampleJson = "[\"player\"-\"enemy\"]";
-        // simulate collision matrix file
-        Path tempFile = Files.createTempFile("collision_matrix_temp", ".json");
-        Files.writeString(tempFile, sampleJson);
-        Path collisionMatrixFile = Files.createTempFile("collision_matrix", ".json");
         
         // construct collision matrix from json file
-        CollisionMatrix collisionMatrix = new CollisionMatrix(collisionMatrixFile);
+        CollisionMatrix collisionMatrix = new CollisionMatrix(createTempFile(sampleJson));
 
         assertTrue(collisionMatrix.isCollide(new CollisionFilter(Tag.PLAYER, Tag.ENEMY)));
+    }
+
+    @Test
+    void isCollide_returnsFalse_forCollisionFilterNotInFile() {
+        String sampleJson = "[\"player\"-\"enemy\"]";
+        
+        // construct collision matrix from json file
+        CollisionMatrix collisionMatrix = new CollisionMatrix(createTempFile(sampleJson));
+
+        assertFalse(collisionMatrix.isCollide(new CollisionFilter(Tag.PLAYER, Tag.ITEM)));
     }
 
 }

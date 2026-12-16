@@ -21,7 +21,7 @@ public class CollisionFilter {
 
     @Override
     public String toString() {
-        return String.format("(%s,%s)", thisTag.name(), otherTag.name()); 
+        return String.format("CollisionFilter(%s,%s)", thisTag.name(), otherTag.name()); 
     }
 
     // for hash sets, CollisionFilter(Tag.DEFAULT, Tag.PLAYER) == CollisionFilter(Tag.PLAYER, Tag.DEFAULT)
