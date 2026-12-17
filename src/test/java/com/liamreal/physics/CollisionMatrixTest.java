@@ -33,8 +33,6 @@ public class CollisionMatrixTest {
         assertFalse(collisionMatrix.isCollide(new CollisionFilter(Tag.DEFAULT, Tag.PLAYER)));
     }
 
-
-    // will fail since default logic not yet implemented -- default should collide with everyone
     @Test
     void isCollide_returnsTrue_forDefaultCollisionNotInFile() throws IOException {
         // construct collision matrix from json file
