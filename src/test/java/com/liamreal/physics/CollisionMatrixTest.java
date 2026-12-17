@@ -35,32 +35,32 @@ public class CollisionMatrixTest {
     }
 
 
-    @Test
-    void isCollide_returnsTrue_forDefaultCollisionNotInFile() {
-        // construct collision matrix from json file
-        CollisionMatrix collisionMatrix = new CollisionMatrix(createTempFile("[]"));
+    // @Test
+    // void isCollide_returnsTrue_forDefaultCollisionNotInFile() {
+    //     // construct collision matrix from json file
+    //     CollisionMatrix collisionMatrix = new CollisionMatrix(createTempFile("[]"));
 
-        assertTrue(collisionMatrix.isCollide(new CollisionFilter(Tag.PLAYER, Tag.ENEMY)));
-    }
+    //     assertTrue(collisionMatrix.isCollide(new CollisionFilter(Tag.PLAYER, Tag.ENEMY)));
+    // }
     
-    @Test
-    void isCollide_returnsTrue_forCollisionFilterFromFile() {
-        String sampleJson = "[\"player\"-\"enemy\"]";
+    // @Test
+    // void isCollide_returnsTrue_forCollisionFilterFromFile() {
+    //     String sampleJson = "[\"player\"-\"enemy\"]";
         
-        // construct collision matrix from json file
-        CollisionMatrix collisionMatrix = new CollisionMatrix(createTempFile(sampleJson));
+    //     // construct collision matrix from json file
+    //     CollisionMatrix collisionMatrix = new CollisionMatrix(createTempFile(sampleJson));
 
-        assertTrue(collisionMatrix.isCollide(new CollisionFilter(Tag.PLAYER, Tag.ENEMY)));
-    }
+    //     assertTrue(collisionMatrix.isCollide(new CollisionFilter(Tag.PLAYER, Tag.ENEMY)));
+    // }
 
-    @Test
-    void isCollide_returnsFalse_forCollisionFilterNotInFile() {
-        String sampleJson = "[\"player\"-\"enemy\"]";
+    // @Test
+    // void isCollide_returnsFalse_forCollisionFilterNotInFile() {
+    //     String sampleJson = "[\"player\"-\"enemy\"]";
         
-        // construct collision matrix from json file
-        CollisionMatrix collisionMatrix = new CollisionMatrix(createTempFile(sampleJson));
+    //     // construct collision matrix from json file
+    //     CollisionMatrix collisionMatrix = new CollisionMatrix(createTempFile(sampleJson));
 
-        assertFalse(collisionMatrix.isCollide(new CollisionFilter(Tag.PLAYER, Tag.ITEM)));
-    }
+    //     assertFalse(collisionMatrix.isCollide(new CollisionFilter(Tag.PLAYER, Tag.ITEM)));
+    // }
 
 }

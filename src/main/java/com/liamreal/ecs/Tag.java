@@ -1,7 +1,9 @@
 package com.liamreal.ecs;
 
+import java.util.Arrays;
+
 public enum Tag {
-    // as seen in collsion_matrix.json
+    // string name in constructor args as seen in collision_matrix.json
     DEFAULT("default"),
     PLAYER("player"),
     ENEMY("enemy"),
@@ -12,20 +14,20 @@ public enum Tag {
     private Tag(String name) {
         this.name = name;
     }
-    // // as seen in collsion_matrix.json
-    // DEFAULT,
-    // PLAYER,
-    // ENEMY,
-    // ITEM;
 
-    // // something like this -- may required a record
-    // public Tag stringToTag(String tagString) {
-    //     switch (tagString) {
-    //         case DEFAULT.name():
-    //             return Tag.DEFAULT;
-    //         default:
-    //             break;
-    //     }
-    // }
+    // returns ["default", "player", ...]
+    public static String[] names() {
+        return Arrays.stream(Tag.values()).map(tag -> tag.name).toArray(String[]::new);
+    }
+
+    // convert string to existing tag, otherwise exception
+    public static Tag stringToTag(String tagString) {
+        try {
+            // case-insensitive so "default" => "DEFAULT" (same as Tag.values())
+            return Tag.valueOf(tagString.toUpperCase());
+        } catch (IllegalArgumentException ex) {
+            throw new RuntimeException(String.format("%s is not a valid Tag, valid tags include: %s", tagString, Arrays.toString(Tag.names())));
+        }
+    }
 
 }
