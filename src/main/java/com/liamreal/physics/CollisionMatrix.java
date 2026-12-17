@@ -24,7 +24,7 @@ public class CollisionMatrix {
         this(path.toString());
     }
 
-    // need to figure out how to do constructor overload but with file path
+    // consider delegating set assignment at end using flexible bodies once java upgraded
     public CollisionMatrix(String filePath) {
         this.filePath = filePath; // update file path
 
@@ -60,6 +60,7 @@ public class CollisionMatrix {
             validCollisions.add(new CollisionFilter(Tag.DEFAULT, tag));
         }
 
+        // once java version upgraded, will be able to delegate this to set constructor using flexible bodies
         this.validCollisions = validCollisions;
     }
 
