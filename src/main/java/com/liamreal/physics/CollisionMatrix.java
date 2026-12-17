@@ -1,12 +1,11 @@
 package com.liamreal.physics;
 
 import java.io.File;
-import java.util.Arrays;
+import java.nio.file.Path;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-
-import javax.management.RuntimeErrorException;
+import com.liamreal.ecs.Tag;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -19,6 +18,10 @@ public class CollisionMatrix {
     public CollisionMatrix(Set<CollisionFilter> validCollisions) 
     {
         this.validCollisions = validCollisions;
+    }
+
+    public CollisionMatrix(Path path) {
+        this(path.toString());
     }
 
     // need to figure out how to do constructor overload but with file path
@@ -37,11 +40,24 @@ public class CollisionMatrix {
         }
         
         Set<CollisionFilter> validCollisions = new HashSet<>();
+
         // add each part to set as enums
-        for (String s : collisionMatrixJson) {
-            String[] parts = s.split("-");
-            String part1 = parts[0]; // 004
-            String part2 = parts[1]; // 034556
+        for (String collisionString : collisionMatrixJson) {
+            try {
+                String[] parts = collisionString.split("-");
+                // get tags from string in json array
+                Tag thisTag = Tag.stringToTag(parts[0]);
+                Tag thatTag = Tag.stringToTag(parts[1]);
+                // add this as a collision filter, if fails notify and skip
+                validCollisions.add(new CollisionFilter(thisTag, thatTag));
+            } catch(Exception ex) {
+                System.err.println(String.format("\n%s collision in file %s was malformed or not a valid tag so was skipped! ensure is in format `\"tag1\"-\"tag2\" and tags exist`", collisionString, this.filePath));
+            }
+        }
+
+        // add all DEFAULT collisions (since should collide with everything)
+        for (Tag tag : Tag.values()) {
+            validCollisions.add(new CollisionFilter(Tag.DEFAULT, tag));
         }
 
         this.validCollisions = validCollisions;

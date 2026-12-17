@@ -13,7 +13,6 @@ public class CollisionMatrixTest {
 
 
     private static Path createTempFile(String json) throws IOException {
-        // simulate collision matrix file
         Path tempFile = Files.createTempFile("collision_matrix_temp", ".json");
         Files.writeString(tempFile, json);
         return tempFile;
@@ -35,32 +34,33 @@ public class CollisionMatrixTest {
     }
 
 
-    // @Test
-    // void isCollide_returnsTrue_forDefaultCollisionNotInFile() {
-    //     // construct collision matrix from json file
-    //     CollisionMatrix collisionMatrix = new CollisionMatrix(createTempFile("[]"));
+    // will fail since default logic not yet implemented -- default should collide with everyone
+    @Test
+    void isCollide_returnsTrue_forDefaultCollisionNotInFile() throws IOException {
+        // construct collision matrix from json file
+        CollisionMatrix collisionMatrix = new CollisionMatrix(createTempFile("[]"));
 
-    //     assertTrue(collisionMatrix.isCollide(new CollisionFilter(Tag.PLAYER, Tag.ENEMY)));
-    // }
+        assertTrue(collisionMatrix.isCollide(new CollisionFilter(Tag.DEFAULT, Tag.ENEMY)));
+    }
     
-    // @Test
-    // void isCollide_returnsTrue_forCollisionFilterFromFile() {
-    //     String sampleJson = "[\"player\"-\"enemy\"]";
+    @Test
+    void isCollide_returnsTrue_forCollisionFilterFromFile() throws IOException {
+        String sampleJson = "[\"player-enemy\"]";
         
-    //     // construct collision matrix from json file
-    //     CollisionMatrix collisionMatrix = new CollisionMatrix(createTempFile(sampleJson));
+        // construct collision matrix from json file
+        CollisionMatrix collisionMatrix = new CollisionMatrix(createTempFile(sampleJson));
 
-    //     assertTrue(collisionMatrix.isCollide(new CollisionFilter(Tag.PLAYER, Tag.ENEMY)));
-    // }
+        assertTrue(collisionMatrix.isCollide(new CollisionFilter(Tag.PLAYER, Tag.ENEMY)));
+    }
 
-    // @Test
-    // void isCollide_returnsFalse_forCollisionFilterNotInFile() {
-    //     String sampleJson = "[\"player\"-\"enemy\"]";
+    @Test
+    void isCollide_returnsFalse_forCollisionFilterNotInFile() throws IOException {
+        String sampleJson = "[\"player-enemy\"]";
         
-    //     // construct collision matrix from json file
-    //     CollisionMatrix collisionMatrix = new CollisionMatrix(createTempFile(sampleJson));
+        // construct collision matrix from json file
+        CollisionMatrix collisionMatrix = new CollisionMatrix(createTempFile(sampleJson));
 
-    //     assertFalse(collisionMatrix.isCollide(new CollisionFilter(Tag.PLAYER, Tag.ITEM)));
-    // }
+        assertFalse(collisionMatrix.isCollide(new CollisionFilter(Tag.PLAYER, Tag.ITEM)));
+    }
 
 }
