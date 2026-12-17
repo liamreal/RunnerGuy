@@ -14,11 +14,11 @@ public class CollisionFilterTest {
         CollisionFilter collisionFilterOne = new CollisionFilter(Tag.DEFAULT, Tag.PLAYER);
         CollisionFilter collisionFilterTwo = new CollisionFilter(Tag.PLAYER, Tag.DEFAULT);
 
-        // hashcode should be additive
+        // hashcode should be commutative: (DEFAULT, PLAYER) == (PLAYER, DEFAULT)
         assertEquals(collisionFilterOne.hashCode(), collisionFilterTwo.hashCode());
     }
 
-    // same as above but testing constructor overload
+    // constructor overload using Entity
     @Test
     void hashSame_whenEntityOrderDifferent() {
         Entity thisEntity = new Entity(0, Tag.DEFAULT);

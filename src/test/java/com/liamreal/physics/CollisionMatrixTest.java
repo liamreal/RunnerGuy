@@ -12,6 +12,7 @@ import com.liamreal.ecs.Tag;
 public class CollisionMatrixTest {
 
 
+    // to construct collision matrix from json file
     private static Path createTempFile(String json) throws IOException {
         Path tempFile = Files.createTempFile("collision_matrix_temp", ".json");
         Files.writeString(tempFile, json);
@@ -35,7 +36,6 @@ public class CollisionMatrixTest {
 
     @Test
     void isCollide_returnsTrue_forDefaultCollisionNotInFile() throws IOException {
-        // construct collision matrix from json file
         CollisionMatrix collisionMatrix = new CollisionMatrix(createTempFile("[]"));
 
         assertTrue(collisionMatrix.isCollide(new CollisionFilter(Tag.DEFAULT, Tag.ENEMY)));
@@ -45,7 +45,6 @@ public class CollisionMatrixTest {
     void isCollide_returnsTrue_forCollisionFilterFromFile() throws IOException {
         String sampleJson = "[\"player-enemy\"]";
         
-        // construct collision matrix from json file
         CollisionMatrix collisionMatrix = new CollisionMatrix(createTempFile(sampleJson));
 
         assertTrue(collisionMatrix.isCollide(new CollisionFilter(Tag.PLAYER, Tag.ENEMY)));
@@ -55,7 +54,6 @@ public class CollisionMatrixTest {
     void isCollide_returnsFalse_forCollisionFilterNotInFile() throws IOException {
         String sampleJson = "[\"player-enemy\"]";
         
-        // construct collision matrix from json file
         CollisionMatrix collisionMatrix = new CollisionMatrix(createTempFile(sampleJson));
 
         assertFalse(collisionMatrix.isCollide(new CollisionFilter(Tag.PLAYER, Tag.ITEM)));
