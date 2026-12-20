@@ -2,26 +2,41 @@ package com.liamreal.systems;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import com.liamreal.components.physics.Collider;
 import com.liamreal.components.physics.Transform;
 import com.liamreal.components.physics.Velocity;
 import com.liamreal.ecs.Entity;
+import com.liamreal.ecs.Tag;
 import com.liamreal.physics.shapes.Circle;
 import com.liamreal.physics.Collision;
+import com.liamreal.physics.CollisionMatrix;
 import com.liamreal.util.Vector2f;
 
 class CollisionSystemTest {
+    private CollisionMatrix collisionMatrix;
 
-    private Entity createEntity(int id, double x, double y) {
-        Entity entity = new Entity(id);
+    private void addComponents(Entity entity, double x, double y) {
         entity.add(new Transform(x, y));
         entity.add(new Velocity(0));
         entity.add(new Collider(new Circle(new Vector2f(0, 0), 1)));
+    }
+
+    private Entity createEntity(int id, double x, double y) {
+        return createEntity(id, Tag.DEFAULT, x, y);
+    }
+    private Entity createEntity(int id, Tag tag, double x, double y) {
+        Entity entity = new Entity(id, tag);
+        addComponents(entity, x, y);
         return entity;
     }
 
@@ -30,16 +45,23 @@ class CollisionSystemTest {
         return new ArrayList<>(List.of(createEntity(1, 0, 0), createEntity(2, 1, 0)));
     }
 
+    @BeforeEach
+    void setUp() throws IOException {
+        Path tempFile = Files.createTempFile("collision_matrix_temp", ".json");
+        Files.writeString(tempFile, "[]");
+        collisionMatrix = new CollisionMatrix(tempFile);
+    }
+
     @Test
     void constructor_initialisesWithNoCollisions() {
-        CollisionSystem system = new CollisionSystem();
+        CollisionSystem system = new CollisionSystem(collisionMatrix);
 
         assertTrue(system.getCurrentCollisions().isEmpty());
     }
     
     @Test
     void getCurrentCollisionsAsList_returnsEmptyListWhenNoCollisions() {
-        CollisionSystem system = new CollisionSystem();
+        CollisionSystem system = new CollisionSystem(collisionMatrix);
 
         List<Collision> collisions = system.getCurrentCollisionsAsList();
 
@@ -48,7 +70,7 @@ class CollisionSystemTest {
 
     @Test
     void collide_addsToCurrentCollisions_whenEntitiesAreColliding() {
-        CollisionSystem system = new CollisionSystem();
+        CollisionSystem system = new CollisionSystem(collisionMatrix);
         Entity entityOne = createEntity(1, 0, 0);
         Entity entityTwo = createEntity(2, 1, 0);
         Collision collision = new Collision(entityOne, entityTwo);
@@ -60,8 +82,22 @@ class CollisionSystemTest {
     }
 
     @Test
+    void collide_doesNotAddCurrentCollisions_whenEntitiesHaveNonCollidingTags() {
+        // empty collision matrix
+        CollisionMatrix collisionMatrix = new CollisionMatrix(Set.of());
+        CollisionSystem system = new CollisionSystem(collisionMatrix);
+        // these tags dont exist in our collision matrix
+        Entity entityOne = createEntity(1, Tag.ENEMY, 0, 0);
+        Entity entityTwo = createEntity(2, Tag.ITEM, 1, 0);
+
+        system.checkCollisions(List.of(entityOne, entityTwo), 0);
+
+        assertTrue(system.getCurrentCollisions().isEmpty()); // empty because not added
+    }
+
+    @Test
     void collide_doesNotAddToCurrentCollisions_whenEntitiesAreNotColliding() {
-        CollisionSystem system = new CollisionSystem();
+        CollisionSystem system = new CollisionSystem(collisionMatrix);
         Entity entityOne = createEntity(1, 0, 0);
         Entity entityTwo = createEntity(2, 3, 0); // ensure does not collide by moving further away
         List<Entity> entities = List.of(entityOne, entityTwo);
@@ -73,7 +109,7 @@ class CollisionSystemTest {
     
     @Test
     void collide_doesNothing_whenEitherEntityMissingCollider() {
-        CollisionSystem system = new CollisionSystem();
+        CollisionSystem system = new CollisionSystem(collisionMatrix);
         Entity entityOne = createEntity(1, 0, 0);
         Entity entityTwo = new Entity(2);
         entityTwo.add(new Transform(1, 0));
@@ -89,7 +125,7 @@ class CollisionSystemTest {
 
     @Test
     void collide_throwsException_whenEntityMissingTranform() {
-        CollisionSystem system = new CollisionSystem();
+        CollisionSystem system = new CollisionSystem(collisionMatrix);
         Entity entityOne = createEntity(1, 0, 0);
         Entity entityTwo = new Entity(2);
         entityTwo.add(new Velocity(0));
@@ -104,7 +140,7 @@ class CollisionSystemTest {
 
     @Test
     void collide_throwsException_whenEntityMissingVelocity() {
-        CollisionSystem system = new CollisionSystem();
+        CollisionSystem system = new CollisionSystem(collisionMatrix);
         Entity entityOne = createEntity(1, 0, 0);
         Entity entityTwo = new Entity(2);
         entityTwo.add(new Transform(1, 0));
@@ -119,7 +155,7 @@ class CollisionSystemTest {
 
     @Test
     void clearCurrentCollisions_removesAllCollisions() {
-        CollisionSystem system = new CollisionSystem();
+        CollisionSystem system = new CollisionSystem(collisionMatrix);
         system.checkCollisions(createEntityList(), 0); // will collide since both colliders length 1 and 1 unit apart
 
         system.clearCurrentCollisions();
@@ -129,7 +165,7 @@ class CollisionSystemTest {
 
     @Test
     void checkCollisions_checksCollisionsAfterCurrentEntity() {
-        CollisionSystem system = new CollisionSystem();
+        CollisionSystem system = new CollisionSystem(collisionMatrix);
             List<Entity> entities = createEntityList();
             entities.add(createEntity(3, 4, 0)); // add new entity that does not collide
 
@@ -142,7 +178,7 @@ class CollisionSystemTest {
 
     @Test
     void checkCollisions_resolvesCollisionsBeforeContinuing() {
-        CollisionSystem system = new CollisionSystem();
+        CollisionSystem system = new CollisionSystem(collisionMatrix);
         Entity entityOne = createEntity(1, 0, 0);
         Entity entityTwo = createEntity(2, 1, 0);
         List<Entity> entities = List.of(
@@ -160,7 +196,7 @@ class CollisionSystemTest {
 
     @Test
     void checkCollisions_doesNotAddEquivalentPairs() {
-        CollisionSystem system = new CollisionSystem();
+        CollisionSystem system = new CollisionSystem(collisionMatrix);
         List<Entity> entities = createEntityList();
         entities.add(createEntity(3, 0, 1));
         
@@ -175,7 +211,7 @@ class CollisionSystemTest {
 
     @Test
     void checkCollisions_doesNotAddNonCollidingPairs() {
-        CollisionSystem system = new CollisionSystem();
+        CollisionSystem system = new CollisionSystem(collisionMatrix);
         // none colliding
         Entity entityOne = createEntity(1, 0, 0);
         Entity entityTwo = createEntity(2, 3, 0);
@@ -194,7 +230,7 @@ class CollisionSystemTest {
 
     @Test
     void checkCollisions_doesNotAddCollision_ifOnlyOneEntity() {
-        CollisionSystem system = new CollisionSystem();
+        CollisionSystem system = new CollisionSystem(collisionMatrix);
         Entity entityOne = createEntity(1, 0, 0);
         List<Entity> entities = List.of(entityOne);
 
@@ -205,7 +241,7 @@ class CollisionSystemTest {
 
     @Test
     void checkCollisions_canBeCalledMultipleTimesWithoutDuplicateCollisions() {
-        CollisionSystem system = new CollisionSystem();
+        CollisionSystem system = new CollisionSystem(collisionMatrix);
         List<Entity> entities = createEntityList();
 
         system.checkCollisions(entities, 0);

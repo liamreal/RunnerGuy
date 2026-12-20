@@ -11,6 +11,7 @@ import com.liamreal.components.combat.Damage;
 import com.liamreal.display.GameDisplay;
 import com.liamreal.ecs.Entity;
 import com.liamreal.ecs.EntityManager;
+import com.liamreal.ecs.Tag;
 import com.liamreal.graphics.SpriteSheet;
 import com.liamreal.physics.shapes.Circle;
 
@@ -23,7 +24,7 @@ public class EnemyFactory {
         return EnemyFactory.createEnemy(entityManager, textureManager, "advanced");
     }
     private static Entity createEnemy(EntityManager entityManager, TextureManager textureManager, String enemyType) {    
-        Entity enemy = entityManager.createEntity();
+        Entity enemy = entityManager.createEntity(Tag.ENEMY);
         enemy.add(new Transform(GameDisplay.getDisplayX()/2.0, 0));
         enemy.add(new Velocity(config.getGeneralMoveSpeed()));
         enemy.add(new SpriteRenderer(new SpriteSheet(

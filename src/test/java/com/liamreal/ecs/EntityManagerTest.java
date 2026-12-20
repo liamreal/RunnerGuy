@@ -12,6 +12,24 @@ class EntityManagerTest {
 
         assertSame(entity, manager.getEntity(entity.getId()));
     }
+    
+    @Test
+    void createEntity_assignsSpecifiedTag() {
+        EntityManager manager = new EntityManager();
+
+        Entity entity = manager.createEntity(Tag.PLAYER);
+
+        assertEquals(Tag.PLAYER, entity.getTag());
+    }
+    
+    @Test
+    void createEntity_assignsDefaultTag_whenNoneSpecified() {
+        EntityManager manager = new EntityManager();
+
+        Entity entity = manager.createEntity();
+
+        assertEquals(Tag.DEFAULT, entity.getTag());
+    }
 
     @Test
     void createEntity_assignsUniqueIds() {

@@ -2,6 +2,7 @@ package com.liamreal.game;
 
 import com.liamreal.ecs.Entity;
 import com.liamreal.ecs.EntityManager;
+import com.liamreal.physics.CollisionMatrix;
 import com.liamreal.systems.MovementSystem;
 import com.liamreal.systems.CollisionSystem;
 import com.liamreal.systems.InputSystem;
@@ -13,7 +14,7 @@ public class Model {
 	// easiest way to add background in its own collection for now
 	private final EntityManager backgroundManager = new EntityManager();
 	private final MovementSystem movementSystem = new MovementSystem();
-	private final CollisionSystem collisionSystem = new CollisionSystem();
+	private final CollisionSystem collisionSystem = new CollisionSystem(new CollisionMatrix(CollisionMatrix.DEFAULT_FILE_PATH));
 	private final CombatSystem combatSystem = new CombatSystem();
 	private final InputSystem inputSystem = new InputSystem();
 	

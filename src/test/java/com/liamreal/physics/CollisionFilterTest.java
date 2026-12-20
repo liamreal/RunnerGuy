@@ -42,6 +42,6 @@ public class CollisionFilterTest {
         CollisionFilter collisionFilterOne = new CollisionFilter(Tag.DEFAULT, Tag.PLAYER);
         CollisionFilter collisionFilterTwo = new CollisionFilter(Tag.DEFAULT, Tag.DEFAULT);
 
-        assertEquals(collisionFilterOne.hashCode(), collisionFilterTwo.hashCode());
+        assertNotEquals(collisionFilterOne.hashCode(), collisionFilterTwo.hashCode());
     }
 }

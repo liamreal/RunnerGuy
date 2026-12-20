@@ -15,6 +15,7 @@ import com.liamreal.components.combat.Health;
 import com.liamreal.display.GameDisplay;
 import com.liamreal.ecs.Entity;
 import com.liamreal.ecs.EntityManager;
+import com.liamreal.ecs.Tag;
 import com.liamreal.graphics.SpriteSheet;
 import com.liamreal.physics.shapes.Circle;
 
@@ -27,7 +28,7 @@ public class PlayerFactory {
         return PlayerFactory.createPlayer(entityManager, textureManager, "two", Main.playerTwoController);
     }
     private static Entity createPlayer(EntityManager entityManager, TextureManager textureManager, String playerType, Controller controller) {    
-        Entity player = entityManager.createEntity();
+        Entity player = entityManager.createEntity(Tag.PLAYER);
         player.add(new Transform(GameDisplay.getDisplayCentre()));
         player.add(new Velocity(config.getPlayerMoveSpeed()));
         player.add(new SpriteRenderer(new SpriteSheet(

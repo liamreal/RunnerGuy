@@ -8,10 +8,14 @@ public class EntityManager {
     // allows easy access and removal when entities found
     private Map<Integer, Entity> entityMap = new HashMap<>();
 
-    public Entity createEntity() {
-        Entity entity = new Entity(nextId++);
+    public Entity createEntity(Tag tag) {
+        Entity entity = new Entity(nextId++, tag);
         entityMap.put(entity.getId(), entity);
         return entity;
+    }
+
+    public Entity createEntity() {
+        return createEntity(Tag.DEFAULT);
     }
 
     public Map<Integer,Entity> getEntityMap() {

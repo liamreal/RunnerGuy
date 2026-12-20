@@ -13,7 +13,8 @@ import com.fasterxml.jackson.core.type.TypeReference;
 public class CollisionMatrix {
     // holds all our possible collision combinations
 	private Set<CollisionFilter> validCollisions;
-    private String filePath = "config/collision/collision_matrix.json";
+    private String filePath;
+    public static final String DEFAULT_FILE_PATH = "config/collision/collision_matrix.json";
 
     public CollisionMatrix(Set<CollisionFilter> validCollisions) 
     {
@@ -50,8 +51,10 @@ public class CollisionMatrix {
                 Tag thatTag = Tag.stringToTag(parts[1]);
                 // add this as a collision filter, if fails notify and skip
                 validCollisions.add(new CollisionFilter(thisTag, thatTag));
+            } catch(IllegalArgumentException ex) {
+                System.err.println(String.format("\n%s collision in file %s was not a valid tag pair so was skipped! ensure both tags exist", collisionString, this.filePath));
             } catch(Exception ex) {
-                System.err.println(String.format("\n%s collision in file %s was malformed or not a valid tag so was skipped! ensure is in format `\"tag1\"-\"tag2\" and tags exist`", collisionString, this.filePath));
+                System.err.println(String.format("\n%s collision in file %s was malformed so was skipped! ensure is in format \"tag1-tag2\"", collisionString, this.filePath));
             }
         }
 
