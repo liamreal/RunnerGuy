@@ -57,8 +57,7 @@ public class Collision {
         otherCollider.setPosition(otherPosition);
     }
 
-    // COULD BE PROBLEMATIC SINCE Collision(2, 3) is same as Collision(1, 4)
-    // for set usage, treats Collision(1, 2) same as Collision(2, 1)
+    // unique hashcode
     @Override
     public int hashCode() {
         int id1 = this.getThisEntity().getId();
