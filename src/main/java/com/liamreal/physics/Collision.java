@@ -92,6 +92,8 @@ public class Collision {
         // check if overlapping each other
         double sumLengths = thisCollider.getLength() + otherCollider.getLength();
         if (distance <= sumLengths) {
+            // collided but not moved apart if either not rigid (i.e. neither physics-based)
+            if (!thisCollider.isRigid() || !otherCollider.isRigid()) { return true; }
             double overlap = distance - sumLengths;
             this.resolve(impactVector, overlap, sumLengths);
             // objects collided so true

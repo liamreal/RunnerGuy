@@ -195,7 +195,7 @@ class CollisionSystemTest {
     }
 
     @Test
-    void checkCollisions_doesNotAddEquivalentPairs() {
+    void checkCollisions_doesNotAddEquivalentRigidPairs() {
         CollisionSystem system = new CollisionSystem(collisionMatrix);
         List<Entity> entities = createEntityList();
         entities.add(createEntity(3, 0, 1));
@@ -203,6 +203,10 @@ class CollisionSystemTest {
         for (int entityIndex = 0; entityIndex < entities.size(); entityIndex++) {
             system.checkCollisions(entities, entityIndex);
         }
+
+        System.out.println("---------------------------------------");
+        System.out.println(system.getCurrentCollisions());
+        System.out.println("---------------------------------------");
 
         // pair (1, 2) is added then resolved, should not also have pair (2, 1) as (1, 2) == (2, 1)
         // pairs (1, 3) and (2, 3) are not added as 2 and 3 do not collide, and 1 colliding with 2 resolved and moved out of collision with 3
