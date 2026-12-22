@@ -4,6 +4,7 @@ import com.liamreal.components.physics.Collider;
 import com.liamreal.components.physics.Transform;
 import com.liamreal.components.user.Controllable;
 import com.liamreal.ecs.Entity;
+import com.liamreal.ecs.EntityManager;
 
 public class BulletItem implements Item {
     private boolean isFlagged = false;
@@ -17,7 +18,7 @@ public class BulletItem implements Item {
         return isFlagged;
     }
     
-    public void use(Entity e) {
+    public void use(EntityManager em, Entity e) {
         if (isFlagged()) { return; }
         // if not using, dont activate
         Controllable controllable = e.get(Controllable.class);

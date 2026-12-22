@@ -1,23 +1,23 @@
 package com.liamreal.components.items;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import java.util.ArrayList;
+import java.util.List;
 import com.liamreal.ecs.Component;
 import com.liamreal.items.Item;
 
-
-// change this to be O(1), using id
+// inventory just a container for items
 public class Inventory implements Component {
-    Map<String, Item> items;
+    private List<Item> items;
 
     public Inventory() {
-        this.items = new HashMap<String, Item>();
+        this.items = new ArrayList<>();
     }
 
-    // make this work
+    // items dont need to be indexed, each InventorySystem run checks through all items, 
+    // and an iterator can be used to remove them (such as how is done for DisposableSystem)
     public void addItem(Item item) {
-        // add the item to the map by id (since ids are unique)
-        this.items.put(null, item);
+        this.items.add(item);
     }
+
+    public List<Item> getItems() { return this.items; }
 }
