@@ -1,5 +1,7 @@
 package com.liamreal.game;
 
+import com.liamreal.components.cleanup.Disposable;
+import com.liamreal.components.combat.Health;
 import com.liamreal.ecs.Entity;
 import com.liamreal.ecs.EntityManager;
 import com.liamreal.physics.CollisionMatrix;
@@ -7,6 +9,8 @@ import com.liamreal.systems.MovementSystem;
 import com.liamreal.systems.CollisionSystem;
 import com.liamreal.systems.InputSystem;
 import com.liamreal.systems.CombatSystem;
+import com.liamreal.systems.DisposableSystem;
+
 import java.util.Collection;
 
 public class Model { 
@@ -17,6 +21,7 @@ public class Model {
 	private final CollisionSystem collisionSystem = new CollisionSystem(new CollisionMatrix(CollisionMatrix.DEFAULT_FILE_PATH));
 	private final CombatSystem combatSystem = new CombatSystem();
 	private final InputSystem inputSystem = new InputSystem();
+	private final DisposableSystem disposableSystem = new DisposableSystem();
 	
 	public Model() {
 	}
@@ -29,8 +34,20 @@ public class Model {
 		movementSystem.move(this.getEntities(), collisionSystem); // move w.r.t collisions (put null as collisionSystem arg to ignore collisions)
 		combatSystem.update(collisionSystem.getCurrentCollisions());
 
-		// System.out.println(collisionSystem.getCurrentCollisionsAsList()); // can use collisions for rest of systems
-		// System.out.println(this.entityManager.getEntity(0).get(Health.class).getHealth()); // for player one!!!
+		System.out.println(collisionSystem.getCurrentCollisionsAsList()); // can use collisions for rest of systems
+
+		Entity playerOne = this.entityManager.getEntity(0);
+		if (playerOne != null) {
+			System.out.println(playerOne.get(Health.class).getHealth()); // for player one!!!
+
+			if (playerOne.get(Health.class).getHealth() <= 0) {
+				playerOne.add(new Disposable());
+			}
+		}
+
+
+		// entity cleanup for those to be removed
+		disposableSystem.dispose(entityManager);
 
 		return false;
 	}

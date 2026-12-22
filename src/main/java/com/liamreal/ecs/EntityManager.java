@@ -27,6 +27,11 @@ public class EntityManager {
         return this.getEntityMap().get(entityId);
     }
 
+    // if no entity with this id returns null
+    public Entity removeEntity(Integer entityId) {
+        return this.getEntityMap().remove(entityId);
+    }
+
     // get number of entities
     public int getEntityCount() {
         return entityMap.size();
