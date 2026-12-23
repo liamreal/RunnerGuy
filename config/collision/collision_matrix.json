@@ -1,4 +1,6 @@
 [
     "player,player",
-    "player-enemy"
+    "player-enemy",
+    "player-item",
+    "enemy-bullet"
 ]

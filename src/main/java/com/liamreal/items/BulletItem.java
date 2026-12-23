@@ -19,8 +19,6 @@ public class BulletItem extends AbstractItem {
         Controllable controllable = e.get(Controllable.class);
         if (!controllable.getActiveControls().contains("use")) { return; }
 
-        // now can move onto getting position to spawn bullet entity
-
         // get transform, collider, so can spawn in middle of player but ahead
         Transform transform = e.get(Transform.class);
         Collider collider = e.get(Collider.class);

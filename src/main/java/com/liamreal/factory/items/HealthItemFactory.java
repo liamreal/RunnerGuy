@@ -7,6 +7,7 @@ import com.liamreal.components.graphics.SpriteRenderer;
 import com.liamreal.components.items.Consumable;
 import com.liamreal.components.physics.Collider;
 import com.liamreal.components.physics.Transform;
+import com.liamreal.components.physics.Velocity;
 import com.liamreal.display.GameDisplay;
 import com.liamreal.ecs.Entity;
 import com.liamreal.ecs.EntityManager;
@@ -16,6 +17,7 @@ import com.liamreal.items.HealthItem;
 import com.liamreal.physics.shapes.Circle;
 
 public class HealthItemFactory {
+    private static Config config = Config.getInstance();
     public static Entity createHealth(EntityManager entityManager, TextureManager textureManager) {
         return HealthItemFactory.createHealth(entityManager, textureManager, 1);
     }
@@ -24,6 +26,7 @@ public class HealthItemFactory {
         Entity consumableHealth = entityManager.createEntity(Tag.ITEM);
         // add to centre but slightly left
         consumableHealth.add(new Transform(GameDisplay.getDisplayCentre().MinusVector(new Vector2f(100, 0))));
+        consumableHealth.add(new Velocity(config.getGeneralMoveSpeed()));
         consumableHealth.add(new SpriteRenderer(new SpriteSheet(
                 textureManager.getAsset("health.png"),
                 GameDisplay.getSpriteWidth(), 

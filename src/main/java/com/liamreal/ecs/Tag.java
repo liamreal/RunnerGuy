@@ -8,6 +8,7 @@ public enum Tag {
     PLAYER("player"),
     ENEMY("enemy"),
     ITEM("item"),
+    BULLET("bullet"),
     THING("thing");
 
     public final String name;
