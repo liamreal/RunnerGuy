@@ -9,6 +9,7 @@ import com.liamreal.systems.MovementSystem;
 import com.liamreal.systems.CollisionSystem;
 import com.liamreal.systems.InputSystem;
 import com.liamreal.systems.CombatSystem;
+import com.liamreal.systems.ConsumableSystem;
 import com.liamreal.systems.DisposableSystem;
 
 import java.util.Collection;
@@ -21,6 +22,7 @@ public class Model {
 	private final CollisionSystem collisionSystem = new CollisionSystem(new CollisionMatrix(CollisionMatrix.DEFAULT_FILE_PATH));
 	private final CombatSystem combatSystem = new CombatSystem();
 	private final InputSystem inputSystem = new InputSystem();
+	private final ConsumableSystem consumableSystem = new ConsumableSystem();
 	private final DisposableSystem disposableSystem = new DisposableSystem();
 	
 	public Model() {
@@ -33,9 +35,12 @@ public class Model {
 		inputSystem.update(this.getEntities()); // for controllable entities
 		movementSystem.move(this.getEntities(), collisionSystem); // move w.r.t collisions (put null as collisionSystem arg to ignore collisions)
 		combatSystem.update(collisionSystem.getCurrentCollisions());
+		consumableSystem.consume(collisionSystem.getCurrentCollisions());
 
 		System.out.println(collisionSystem.getCurrentCollisionsAsList()); // can use collisions for rest of systems
 
+
+		// test player one being disposed after losing all health
 		Entity playerOne = this.entityManager.getEntity(0);
 		if (playerOne != null) {
 			System.out.println(playerOne.get(Health.class).getHealth()); // for player one!!!

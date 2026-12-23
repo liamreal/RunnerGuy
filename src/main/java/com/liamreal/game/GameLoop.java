@@ -10,6 +10,7 @@ import com.liamreal.ecs.Entity;
 import com.liamreal.factory.BackgroundFactory;
 import com.liamreal.factory.EnemyFactory;
 import com.liamreal.factory.PlayerFactory;
+import com.liamreal.factory.items.HealthItemFactory;
 import com.liamreal.view.Viewer;
 import com.liamreal.user.Config;
 import com.liamreal.util.Vector2f;
@@ -39,6 +40,9 @@ public class GameLoop implements Runnable {
         enemyOne.get(Transform.class).setPosition(new Vector2f(GameDisplay.getDisplayX()/2, 0));
 		Entity enemyTwo = EnemyFactory.createBasicEnemy(world.getEntityManager(), textureManager);
         enemyTwo.get(Transform.class).setPosition(new Vector2f(GameDisplay.getDisplayX()/2, GameDisplay.getDisplayY()-10));
+
+        Entity health = HealthItemFactory.createHealth(world.getEntityManager(), textureManager);
+        
     }
 
     // in future allow through a list of created controllers and dynamically go 1-4 players using player_%d.png string format for asset
