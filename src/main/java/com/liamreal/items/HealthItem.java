@@ -16,6 +16,6 @@ public class HealthItem extends AbstractItem {
         Health health = e.get(Health.class);
         if (health == null) { return; }
         health.heal(healing);
-        isFlagged = true;
+        setFlagged();
     }
 }

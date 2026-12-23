@@ -36,6 +36,6 @@ public class BulletItem extends AbstractItem {
         // use a factory to create a bullet entity with a given damage
 
 
-        isFlagged = true;
+        setFlagged();
     }
 }
