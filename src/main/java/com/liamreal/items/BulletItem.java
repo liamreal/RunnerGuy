@@ -6,16 +6,11 @@ import com.liamreal.components.user.Controllable;
 import com.liamreal.ecs.Entity;
 import com.liamreal.ecs.EntityManager;
 
-public class BulletItem implements Item {
-    private boolean isFlagged = false;
+public class BulletItem extends AbstractItem {
     private int damage;
 
     public BulletItem(int damage) {
         this.damage = damage;
-    }
-
-    public boolean isFlagged() {
-        return isFlagged;
     }
     
     public void use(EntityManager em, Entity e) {
