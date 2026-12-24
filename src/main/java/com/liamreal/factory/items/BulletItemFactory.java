@@ -9,6 +9,7 @@ import com.liamreal.components.physics.Velocity;
 import com.liamreal.display.GameDisplay;
 import com.liamreal.ecs.Entity;
 import com.liamreal.ecs.EntityManager;
+import com.liamreal.ecs.IDGenerator;
 import com.liamreal.ecs.Tag;
 import com.liamreal.graphics.SpriteSheet;
 import com.liamreal.items.BulletItem;
@@ -19,12 +20,12 @@ import com.liamreal.util.Vector2f;
 public class BulletItemFactory {
     private static Config config = Config.getInstance();
 
-    public static Entity createBullet(EntityManager entityManager, TextureManager textureManager) {
-        return BulletItemFactory.createBullet(entityManager, textureManager, 1);
+    public static Entity createBullet(TextureManager textureManager) {
+        return BulletItemFactory.createBullet(textureManager, 1);
     }  
 
-    public static Entity createBullet(EntityManager entityManager, TextureManager textureManager, int damage) {    
-        Entity bullet = entityManager.createEntity(Tag.BULLET);
+    public static Entity createBullet(TextureManager textureManager, int damage) {    
+        Entity bullet = new Entity(IDGenerator.next(), Tag.ITEM);
         // add to centre but slightly right
         bullet.add(new Transform(GameDisplay.getDisplayCentre().PlusVector(new Vector2f(100, 0))));
         bullet.add(new Velocity(config.getGeneralMoveSpeed()));

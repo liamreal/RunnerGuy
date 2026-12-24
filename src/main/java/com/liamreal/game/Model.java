@@ -11,10 +11,15 @@ import com.liamreal.systems.InputSystem;
 import com.liamreal.systems.CombatSystem;
 import com.liamreal.systems.ConsumableSystem;
 import com.liamreal.systems.DisposableSystem;
+import com.liamreal.systems.EventSystem;
 
 import java.util.Collection;
 
 public class Model { 
+	// static could be problematic as in this manages events for all models, however depending on which event,
+	// e.g. SpawnEvent, you are passing in an instance of an entity manager and an entity to run event on those, 
+	// i.e. add this entity to this model-specific entity manager
+	public static final EventSystem eventSystem = new EventSystem();
 	private final EntityManager entityManager = new EntityManager();
 	// easiest way to add background in its own collection for now
 	private final EntityManager backgroundManager = new EntityManager();
@@ -31,6 +36,7 @@ public class Model {
 	// This is the heart of the game , where the model takes in all the inputs ,decides the outcomes and then changes the model accordingly. 
 	public boolean update() 
 	{
+		eventSystem.runAll();
 		collisionSystem.clearCurrentCollisions(); // reset collisions every update
 		inputSystem.update(this.getEntities()); // for controllable entities
 		movementSystem.move(this.getEntities(), collisionSystem); // move w.r.t collisions (put null as collisionSystem arg to ignore collisions)

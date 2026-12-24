@@ -19,7 +19,7 @@ import com.liamreal.util.Vector2f;
 public class GameLoop implements Runnable {
     private final Model world;
     private final Viewer canvas;
-    private final TextureManager textureManager = new TextureManager();
+    public static final TextureManager textureManager = new TextureManager();
     private final LevelLoader levelLoader = new LevelLoader(textureManager);
 
     public GameLoop(Model world, Viewer canvas) {
@@ -43,7 +43,9 @@ public class GameLoop implements Runnable {
         enemyTwo.get(Transform.class).setPosition(new Vector2f(GameDisplay.getDisplayX()/2, GameDisplay.getDisplayY()-10));
 
         Entity health = HealthItemFactory.createHealth(world.getEntityManager(), textureManager);
-        Entity bullet = BulletItemFactory.createBullet(world.getEntityManager(), textureManager);
+        // use a factory to create a bullet entity with a given damage
+        Entity bullet = BulletItemFactory.createBullet(textureManager);
+        world.getEntityManager().tryAddEntity(bullet);
         
     }
 

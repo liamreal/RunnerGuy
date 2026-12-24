@@ -5,6 +5,11 @@ import com.liamreal.components.physics.Transform;
 import com.liamreal.components.user.Controllable;
 import com.liamreal.ecs.Entity;
 import com.liamreal.ecs.EntityManager;
+import com.liamreal.events.SpawnEvent;
+import com.liamreal.factory.BulletFactory;
+import com.liamreal.factory.items.BulletItemFactory;
+import com.liamreal.game.GameLoop;
+import com.liamreal.game.Model;
 
 public class BulletItem extends AbstractItem {
     private int damage;
@@ -31,7 +36,11 @@ public class BulletItem extends AbstractItem {
             // inject into the use method? i will end up having to refactor it every time a new item needs something 
             // new, 
 
+        
         // use a factory to create a bullet entity with a given damage
+        Entity bullet = BulletFactory.createBullet(GameLoop.textureManager, damage);
+
+        Model.eventSystem.add(new SpawnEvent(em, e));
 
 
         setFlagged();
