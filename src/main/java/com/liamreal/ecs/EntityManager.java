@@ -4,18 +4,24 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class EntityManager {
-    private int nextId = 0;
     // allows easy access and removal when entities found
     private Map<Integer, Entity> entityMap = new HashMap<>();
 
     public Entity createEntity(Tag tag) {
-        Entity entity = new Entity(nextId++, tag);
+        Entity entity = new Entity(IDGenerator.next(), tag);
         entityMap.put(entity.getId(), entity);
         return entity;
     }
 
     public Entity createEntity() {
         return createEntity(Tag.DEFAULT);
+    }
+
+    // if want to add already created entity, if same id exists return false
+    public Entity tryAddEntity(Entity entity) {
+        Entity existingEntity = entityMap.putIfAbsent(entity.getId(), entity);
+        if (existingEntity != null) { System.err.println(String.format("EntityManager failed to add new entity with id %d, entity with same id already exists in map! Use a unique id using IDGenerator!!!", existingEntity.getId())); }
+        return existingEntity;
     }
 
     public Map<Integer,Entity> getEntityMap() {
