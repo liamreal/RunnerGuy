@@ -8,7 +8,6 @@ import com.liamreal.components.physics.Transform;
 import com.liamreal.components.physics.Velocity;
 import com.liamreal.display.GameDisplay;
 import com.liamreal.ecs.Entity;
-import com.liamreal.ecs.EntityManager;
 import com.liamreal.ecs.IDGenerator;
 import com.liamreal.ecs.Tag;
 import com.liamreal.graphics.SpriteSheet;

@@ -43,7 +43,6 @@ public class GameLoop implements Runnable {
         enemyTwo.get(Transform.class).setPosition(new Vector2f(GameDisplay.getDisplayX()/2, GameDisplay.getDisplayY()-10));
 
         Entity health = HealthItemFactory.createHealth(world.getEntityManager(), textureManager);
-        // use a factory to create a bullet entity with a given damage
         Entity bullet = BulletItemFactory.createBullet(textureManager);
         world.getEntityManager().tryAddEntity(bullet);
         

@@ -4,10 +4,8 @@ import com.liamreal.components.physics.Collider;
 import com.liamreal.components.physics.Transform;
 import com.liamreal.components.user.Controllable;
 import com.liamreal.ecs.Entity;
-import com.liamreal.ecs.EntityManager;
 import com.liamreal.events.SpawnEvent;
 import com.liamreal.factory.BulletFactory;
-import com.liamreal.factory.items.BulletItemFactory;
 import com.liamreal.game.GameLoop;
 import com.liamreal.game.Model;
 
