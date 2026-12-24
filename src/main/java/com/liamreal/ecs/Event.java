@@ -1,5 +1,5 @@
 package com.liamreal.ecs;
 
 public interface Event {
-    void run();
+    void run(EntityManager entityManager);
 }

@@ -5,5 +5,5 @@ import com.liamreal.ecs.EntityManager;
 
 public interface Item {
     public boolean isFlagged();
-    public void use(EntityManager entityManager, Entity entity);
+    public void use(Entity entity);
 }

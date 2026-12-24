@@ -36,7 +36,7 @@ public class Model {
 	// This is the heart of the game , where the model takes in all the inputs ,decides the outcomes and then changes the model accordingly. 
 	public boolean update() 
 	{
-		eventSystem.runAll();
+		eventSystem.run(entityManager);
 		collisionSystem.clearCurrentCollisions(); // reset collisions every update
 		inputSystem.update(this.getEntities()); // for controllable entities
 		movementSystem.move(this.getEntities(), collisionSystem); // move w.r.t collisions (put null as collisionSystem arg to ignore collisions)

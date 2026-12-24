@@ -18,7 +18,7 @@ public class BulletItem extends AbstractItem {
         this.damage = damage;
     }
     
-    public void use(EntityManager em, Entity e) {
+    public void use(Entity e) {
         if (isFlagged()) { return; }
         // if not using, dont activate
         Controllable controllable = e.get(Controllable.class);
@@ -40,7 +40,7 @@ public class BulletItem extends AbstractItem {
         // use a factory to create a bullet entity with a given damage
         Entity bullet = BulletFactory.createBullet(GameLoop.textureManager, damage);
 
-        Model.eventSystem.add(new SpawnEvent(em, e));
+        Model.eventSystem.add(new SpawnEvent(e));
 
 
         setFlagged();

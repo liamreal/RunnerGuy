@@ -5,15 +5,13 @@ import com.liamreal.ecs.EntityManager;
 import com.liamreal.ecs.Event;
 
 public class SpawnEvent implements Event {
-    EntityManager entityManager;
     Entity entity;
 
-    public SpawnEvent(EntityManager entityManager, Entity entity) {
-        this.entityManager = entityManager;
+    public SpawnEvent(Entity entity) {
         this.entity = entity;
     }
 
-    public void run() {
+    public void run(EntityManager entityManager) {
         // spawn entity by adding to entity manager
         entityManager.tryAddEntity(entity);
     }

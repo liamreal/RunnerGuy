@@ -3,6 +3,8 @@ package com.liamreal.systems;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+
+import com.liamreal.ecs.EntityManager;
 import com.liamreal.ecs.Event;
 
 public class EventSystem {
@@ -17,11 +19,11 @@ public class EventSystem {
     }
 
     // run each event and remove it from the list
-    public void runAll() {
+    public void run(EntityManager entityManager) {
         Iterator<Event> eventsIt = events.iterator();
         while(eventsIt.hasNext()) {
             Event e = eventsIt.next();
-            e.run();
+            e.run(entityManager);
             eventsIt.remove();
         }
     }
