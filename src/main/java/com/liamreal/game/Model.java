@@ -2,6 +2,7 @@ package com.liamreal.game;
 
 import com.liamreal.components.cleanup.Disposable;
 import com.liamreal.components.combat.Health;
+import com.liamreal.components.items.Inventory;
 import com.liamreal.ecs.Entity;
 import com.liamreal.ecs.EntityManager;
 import com.liamreal.physics.CollisionMatrix;
@@ -47,9 +48,10 @@ public class Model {
 
 
 		// test player one being disposed after losing all health
-		Entity playerOne = this.entityManager.getEntity(0);
+		Entity playerOne = this.entityManager.getEntity(1);
 		if (playerOne != null) {
-			System.out.println(playerOne.get(Health.class).getHealth()); // for player one!!!
+			// System.out.println(playerOne.get(Health.class).getHealth()); // for player one!!!
+			System.out.println(playerOne.get(Inventory.class).getItems());
 
 			if (playerOne.get(Health.class).getHealth() <= 0) {
 				playerOne.add(new Disposable());

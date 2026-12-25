@@ -7,6 +7,7 @@ import com.liamreal.Main;
 import com.liamreal.controllers.Controller;
 import com.liamreal.assets.TextureManager;
 import com.liamreal.components.graphics.SpriteRenderer;
+import com.liamreal.components.items.Inventory;
 import com.liamreal.components.physics.Collider;
 import com.liamreal.components.physics.Transform;
 import com.liamreal.components.physics.Velocity;
@@ -31,6 +32,7 @@ public class PlayerFactory {
         Entity player = entityManager.createEntity(Tag.PLAYER);
         player.add(new Transform(GameDisplay.getDisplayCentre()));
         player.add(new Velocity(config.getPlayerMoveSpeed()));
+        player.add(new Inventory());
         player.add(new SpriteRenderer(new SpriteSheet(
                 textureManager.getAsset(String.format("player_%s.png", playerType)),
                 GameDisplay.getSpriteWidth(), 
