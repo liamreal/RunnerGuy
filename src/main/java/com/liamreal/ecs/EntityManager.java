@@ -20,7 +20,7 @@ public class EntityManager {
     // if want to add already created entity, if same id exists return false
     public Entity tryAddEntity(Entity entity) {
         Entity existingEntity = entityMap.putIfAbsent(entity.getId(), entity);
-        if (existingEntity != null) { System.err.println(String.format("EntityManager failed to add new entity with id %d, entity with same id already exists in map! Use a unique id using IDGenerator!!!", existingEntity.getId())); }
+        if (existingEntity != null) { System.err.println(String.format("EntityManager failed to add new entity with id %d, entity with same id already exists in map and has been returned by method! Dispose of it or use a unique id using IDGenerator to add new entities!!!", existingEntity.getId())); }
         return existingEntity;
     }
 

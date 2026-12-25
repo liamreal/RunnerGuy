@@ -4,10 +4,33 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+
+import com.liamreal.ecs.IDGenerator;
 import com.liamreal.view.Viewer;
+
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.MockedStatic;
+import org.mockito.Mockito;
 
 public class GameLoopTest {
+    private MockedStatic<IDGenerator> mockedIDGenerator;
+    
+    @BeforeEach
+    void setUp() throws Exception {
+        mockedIDGenerator = Mockito.mockStatic(IDGenerator.class);
+
+        mockedIDGenerator
+                .when(IDGenerator::next)
+                .thenReturn(0);
+    }
+
+    @AfterEach
+    public void tearDown() {
+        mockedIDGenerator.close();
+    }
+
     @Test
     public void testTickUpdatesGameAndView() {
         Model world = mock(Model.class);
