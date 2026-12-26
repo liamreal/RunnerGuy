@@ -9,19 +9,20 @@ import com.liamreal.components.items.Consumable;
 import com.liamreal.components.items.Inventory;
 
 public class ConsumableSystem {
-    void pickup(Entity thisEntity, Entity otherEntity) {
-        if (thisEntity.has(Inventory.class) && otherEntity.has(Consumable.class)) {
-            if (otherEntity.has(Disposable.class)) { return; } // do not consume if already consumed
-            Inventory thisInventory = thisEntity.get(Inventory.class);
-            Consumable otherConsumable = otherEntity.get(Consumable.class);
-            thisInventory.addItem(otherConsumable.getItem()); // add item to inventory
-            otherEntity.add(new Disposable()); // flag consumable to be disposed
-        }
+    void consume(Entity thisEntity, Entity otherEntity) {
+        Inventory thisInventory = thisEntity.get(Inventory.class);
+        Consumable otherConsumable = otherEntity.get(Consumable.class);
+        // this not inventory or that not consumable
+        if (thisInventory == null || otherConsumable == null) { return; }
+        // item already used
+        if (otherEntity.has(Disposable.class)) { return; }
+        thisInventory.addItem(otherConsumable.getItem()); // add item to inventory
+        otherEntity.add(new Disposable()); // flag consumable to be disposed
     }
     public void consume(Collection<Collision> collisions) {
         for(Collision collision : collisions) {
             // execute pickup operation on collision
-            SystemUtils.execute(this::pickup, collision);
+            SystemUtils.execute(this::consume, collision);
         }
     }
 }

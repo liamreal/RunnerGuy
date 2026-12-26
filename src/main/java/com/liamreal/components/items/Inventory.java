@@ -9,8 +9,8 @@ import com.liamreal.items.Item;
 
 // inventory just a container for items
 public class Inventory implements Component {
-    private List<Item> items;
-    private Entity entity;
+    private final List<Item> items;
+    private final Entity entity;
 
     public Inventory(Entity entity) {
         if (entity == null) { throw new IllegalArgumentException("Entity in Inventory was null!"); }

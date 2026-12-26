@@ -9,6 +9,7 @@ import com.liamreal.physics.CollisionMatrix;
 import com.liamreal.systems.MovementSystem;
 import com.liamreal.systems.CollisionSystem;
 import com.liamreal.systems.InputSystem;
+import com.liamreal.systems.InventorySystem;
 import com.liamreal.systems.CombatSystem;
 import com.liamreal.systems.ConsumableSystem;
 import com.liamreal.systems.DisposableSystem;
@@ -29,6 +30,7 @@ public class Model {
 	private final CombatSystem combatSystem = new CombatSystem();
 	private final InputSystem inputSystem = new InputSystem();
 	private final ConsumableSystem consumableSystem = new ConsumableSystem();
+	private final InventorySystem inventorySystem = new InventorySystem();
 	private final DisposableSystem disposableSystem = new DisposableSystem();
 	
 	public Model() {
@@ -44,13 +46,13 @@ public class Model {
 		combatSystem.update(collisionSystem.getCurrentCollisions());
 		consumableSystem.consume(collisionSystem.getCurrentCollisions());
 
-		System.out.println(collisionSystem.getCurrentCollisionsAsList()); // can use collisions for rest of systems
+		// System.out.println(collisionSystem.getCurrentCollisionsAsList()); // can use collisions for rest of systems
 
 
 		// test player one being disposed after losing all health
 		Entity playerOne = this.entityManager.getEntity(1);
 		if (playerOne != null) {
-			// System.out.println(playerOne.get(Health.class).getHealth()); // for player one!!!
+			System.out.println(playerOne.get(Health.class).getHealth()); // for player one!!!
 			// System.out.println(playerOne.get(Inventory.class).getItems());
 
 			if (playerOne.get(Health.class).getHealth() <= 0) {
@@ -58,6 +60,7 @@ public class Model {
 			}
 		}
 
+		inventorySystem.use(this.getEntities());
 
 		// entity cleanup for those to be removed
 		disposableSystem.dispose(entityManager);
