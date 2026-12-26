@@ -7,6 +7,7 @@ public class Consumable implements Component {
     private Item item;
 
     public Consumable(Item item) {
+        if (item == null) { throw new IllegalArgumentException("Item in Consumable component constructor was null!"); }
         this.item = item;
     }
 

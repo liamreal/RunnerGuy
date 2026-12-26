@@ -51,7 +51,7 @@ public class Model {
 		Entity playerOne = this.entityManager.getEntity(1);
 		if (playerOne != null) {
 			// System.out.println(playerOne.get(Health.class).getHealth()); // for player one!!!
-			System.out.println(playerOne.get(Inventory.class).getItems());
+			// System.out.println(playerOne.get(Inventory.class).getItems());
 
 			if (playerOne.get(Health.class).getHealth() <= 0) {
 				playerOne.add(new Disposable());

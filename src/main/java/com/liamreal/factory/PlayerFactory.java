@@ -32,7 +32,7 @@ public class PlayerFactory {
         Entity player = entityManager.createEntity(Tag.PLAYER);
         player.add(new Transform(GameDisplay.getDisplayCentre()));
         player.add(new Velocity(config.getPlayerMoveSpeed()));
-        player.add(new Inventory());
+        player.add(new Inventory(player));
         player.add(new SpriteRenderer(new SpriteSheet(
                 textureManager.getAsset(String.format("player_%s.png", playerType)),
                 GameDisplay.getSpriteWidth(), 

@@ -1,41 +1,15 @@
 package com.liamreal.items;
 
 import org.junit.jupiter.api.Test;
-
+import java.util.List;
 import com.liamreal.components.physics.Transform;
-import com.liamreal.ecs.Component;
 import com.liamreal.ecs.Entity;
 import com.liamreal.ecs.Tag;
 
 import static org.junit.jupiter.api.Assertions.*;
-
-import java.util.List;
-
+import static com.liamreal.items.AbstractItemTestHelper.*;
 
 public class AbstractItemTest {
-    // simple test item that sets an entity tag to the one the item holds
-    private class TestSetTagItem extends AbstractItem {
-        private Tag tag;
-        public TestSetTagItem(Tag tag) {
-            this.tag = tag;
-        }
-        public void use(Entity e) {
-            e.setTag(this.tag);
-            this.setFlagged();
-        }
-    }
-    // simple test item that adds a component to an entity
-    private class TestAddComponentItem extends AbstractItem {
-        private Component component;
-        public TestAddComponentItem(Component component) {
-            this.component = component;
-        }
-        public void use(Entity e) {
-            e.add(component);
-            this.setFlagged();
-        }
-    }
-
     @Test
     public void constructor_recognisedAsItemInterface() {
         Item item = new TestSetTagItem(Tag.PLAYER);
