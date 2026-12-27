@@ -1,7 +1,6 @@
 package com.liamreal.events;
 
 import com.liamreal.ecs.EntityManager;
-import com.liamreal.ecs.Event;
 
 public abstract class AbstractEvent implements Event {
     protected boolean isComplete = false;

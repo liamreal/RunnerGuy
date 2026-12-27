@@ -1,4 +1,6 @@
-package com.liamreal.ecs;
+package com.liamreal.events;
+
+import com.liamreal.ecs.EntityManager;
 
 public interface Event {
     boolean isComplete();
