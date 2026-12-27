@@ -14,6 +14,8 @@ public class ConsumableSystem {
         Consumable otherConsumable = otherEntity.get(Consumable.class);
         // this not inventory or that not consumable
         if (thisInventory == null || otherConsumable == null) { return; }
+        // an inventory entity cannot be consumable and vice versa
+        if (thisEntity.has(Consumable.class) || otherEntity.has(Inventory.class)) { throw new IllegalStateException("Entity cannot have both Inventory and Consumable components!"); }
         // item already used
         if (otherEntity.has(Disposable.class)) { return; }
         thisInventory.addItem(otherConsumable.getItem()); // add item to inventory
