@@ -4,7 +4,7 @@ import java.awt.KeyboardFocusManager;
 
 import javax.swing.JFrame;
 import com.liamreal.game.GameLoop;
-import com.liamreal.game.Model;
+import com.liamreal.game.ArcadeModel;
 import com.liamreal.view.Viewer;
 import com.liamreal.factory.ControllerFactory;
 import com.liamreal.controllers.Controller;
@@ -14,7 +14,7 @@ import com.liamreal.controllers.Controller;
 
 public class Main {
 	private final JFrame frame;
-	private final Model world;
+	private final ArcadeModel world;
 	private final Viewer canvas;
 	private final GameLoop gameLoop;
 	public static final Controller playerOneController;
@@ -34,7 +34,7 @@ public class Main {
 	public Main() {
 		// create instances of game objects
 		frame = new JFrame("Runner Guy");
-		world = new Model();
+		world = new ArcadeModel();
 		canvas = new Viewer(world);
 		gameLoop = new GameLoop(world, canvas);
 		// create game frame

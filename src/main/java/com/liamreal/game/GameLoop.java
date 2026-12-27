@@ -17,12 +17,12 @@ import com.liamreal.user.Config;
 import com.liamreal.util.Vector2f;
 
 public class GameLoop implements Runnable {
-    private final Model world;
+    private final ArcadeModel world;
     private final Viewer canvas;
     public static final TextureManager textureManager = new TextureManager();
     private final LevelLoader levelLoader = new LevelLoader(textureManager);
 
-    public GameLoop(Model world, Viewer canvas) {
+    public GameLoop(ArcadeModel world, Viewer canvas) {
         this.world = world;
         this.canvas = canvas;
     }
@@ -38,7 +38,7 @@ public class GameLoop implements Runnable {
 		BackgroundFactory.createBackground(world.getBackgroundManager(), textureManager);
         this.createPlayers();
 		Entity enemyOne = EnemyFactory.createBasicEnemy(world.getEntityManager(), textureManager);
-        enemyOne.get(Transform.class).setPosition(new Vector2f(GameDisplay.getDisplayX()/2, 0));
+        enemyOne.get(Transform.class).setPosition(new Vector2f(GameDisplay.getDisplayX()/2, 50));
 		Entity enemyTwo = EnemyFactory.createBasicEnemy(world.getEntityManager(), textureManager);
         enemyTwo.get(Transform.class).setPosition(new Vector2f(GameDisplay.getDisplayX()/2, GameDisplay.getDisplayY()-10));
 

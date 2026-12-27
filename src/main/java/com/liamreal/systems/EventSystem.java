@@ -15,6 +15,7 @@ public class EventSystem {
     }
 
     public void add(Event event) {
+        if (event == null) { throw new IllegalArgumentException("Event is null!"); }
         this.events.add(event);
     }
 

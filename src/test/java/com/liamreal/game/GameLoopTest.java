@@ -33,7 +33,7 @@ public class GameLoopTest {
 
     @Test
     public void testTickUpdatesGameAndView() {
-        Model world = mock(Model.class);
+        ArcadeModel world = mock(ArcadeModel.class);
         Viewer viewer = mock(Viewer.class);
 
         when(world.update()).thenReturn(false);
@@ -50,7 +50,7 @@ public class GameLoopTest {
 
     @Test
     public void testInitialiseCreatesInitialEntities() {
-        Model world = new Model();
+        ArcadeModel world = new ArcadeModel();
         Viewer viewer = new Viewer(world);
 
         GameLoop loop = new GameLoop(world, viewer);

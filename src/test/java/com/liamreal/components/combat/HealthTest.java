@@ -13,7 +13,8 @@ import com.liamreal.time.TimeProvider;
 
 class HealthTest {
     private TimeProvider timeProvider;
-    private final long DAMAGE_COOLDOWN_NANOS = TimeUnit.NANOSECONDS.convert(Health.DAMAGE_COOLDOWN_MILLISECONDS, TimeUnit.MILLISECONDS);
+    private final long DAMAGE_COOLDOWN_NANOS = TimeUnit.MILLISECONDS.toNanos(Health.DAMAGE_COOLDOWN_MILLISECONDS);
+    private final long SPAWN_COOLDOWN_NANOS = TimeUnit.MILLISECONDS.toNanos(Health.SPAWN_COOLDOWN_MILLISECONDS);
 
     @BeforeEach
     void setUp() {
@@ -45,14 +46,11 @@ class HealthTest {
 
     @Test
     void damageDoesNothingDuringSpawnCooldown() {
-        when(timeProvider.currentTimeMillis())
+        when(timeProvider.nanoTime())
                 .thenReturn(
                         0L,  // constructor
-                        0L + Health.SPAWN_COOLDOWN_MILLISECONDS - 1  // damage() occurs before spawn cooldown ends
+                        SPAWN_COOLDOWN_NANOS - 1  // damage() occurs before spawn cooldown ends
                 );
-
-        when(timeProvider.nanoTime())
-                .thenReturn(0L);
 
         Health health = new Health(100, timeProvider);
 
@@ -64,18 +62,11 @@ class HealthTest {
 
     @Test
     void damageDoesNothingDuringDamageCooldown() {
-        when(timeProvider.currentTimeMillis())
-                .thenReturn(
-                        0L,  // constructor
-                        0L + Health.SPAWN_COOLDOWN_MILLISECONDS  // damage() occurs right as spawn cooldown ends
-                );
-
         when(timeProvider.nanoTime())
                 .thenReturn(
                         0L,  // constructor
-                        0L - 1  // damage() occurs so that it occurs during the time which damage cooldown is active
-                        // (because in constructor the damage cooldown is:      startTime - DAMAGE_COOLDOWN
-                        //  so subtracting 1 puts us in that cooldown range)
+                        0L + SPAWN_COOLDOWN_NANOS,                                                // damage() occurs right as spawn cooldown ends
+                        0L - TimeUnit.MILLISECONDS.toNanos(1)   // damage() occurs before damage cooldown ends (at start this is spawn time - 1)
                 );
 
         Health health = new Health(100, timeProvider);
@@ -88,17 +79,11 @@ class HealthTest {
 
     @Test
     void damageReducesHealthAfterBothCooldowns() {
-        when(timeProvider.currentTimeMillis())
-                .thenReturn(
-                        0L,  // constructor
-                        0L + Health.SPAWN_COOLDOWN_MILLISECONDS  // damage() after spawn cooldown gone
-                );
-
         when(timeProvider.nanoTime())
                 .thenReturn(
                         0L,  // constructor
-                        0L,  // damage() occurs outside of any damage cooldown
-                        0L   // updateLastDamageTime() -- new previous damage time
+                        0L + SPAWN_COOLDOWN_NANOS,      // damage() after spawn cooldown gone
+                        0L + DAMAGE_COOLDOWN_NANOS      // damage() after damage cooldown
                 );
 
         Health health = new Health(100, timeProvider);
@@ -110,17 +95,11 @@ class HealthTest {
 
     @Test
     void damageCannotReduceHealthBelowZero() {
-        when(timeProvider.currentTimeMillis())
-                .thenReturn(
-                        0L,  // constructor
-                        0L + Health.SPAWN_COOLDOWN_MILLISECONDS  // damage()
-                );
-
         when(timeProvider.nanoTime())
                 .thenReturn(
                         0L,  // constructor
-                        0L,  // damage() outside of damage cooldown
-                        0L   // updateLastDamageTime()
+                        0L + SPAWN_COOLDOWN_NANOS,      // damage()
+                        0L + DAMAGE_COOLDOWN_NANOS      // damage() after damage cooldown
                 );
 
         Health health = new Health(50, timeProvider);
@@ -132,19 +111,14 @@ class HealthTest {
 
     @Test
     void secondDamageDuringDamageCooldownIsIgnored() {
-        when(timeProvider.currentTimeMillis())
-                .thenReturn(
-                        0L,  // constructor
-                        0L + Health.SPAWN_COOLDOWN_MILLISECONDS,  // first damage()
-                        0L + Health.SPAWN_COOLDOWN_MILLISECONDS   // second damage(), still after spawn cooldown
-                );
-
         when(timeProvider.nanoTime())
                 .thenReturn(
                         0L,  // constructor
-                        0L,  // first damage()
-                        0L,  // updateLastDamageTime()
-                        0L + DAMAGE_COOLDOWN_NANOS - 1   // second damage() still within damage cooldown
+                        0L + SPAWN_COOLDOWN_NANOS,  // first damage()
+                        0L + DAMAGE_COOLDOWN_NANOS, // first damage() not during damage cooldown
+                        0L, // updateLastDamageTime
+                        0L + SPAWN_COOLDOWN_NANOS,  // second damage(), still after spawn cooldown
+                        0L + DAMAGE_COOLDOWN_NANOS - TimeUnit.MILLISECONDS.toNanos(1)
                 );
 
         Health health = new Health(100, timeProvider);
@@ -157,20 +131,16 @@ class HealthTest {
 
     @Test
     void damageCanBeAppliedAfterDamageCooldown() {
-        when(timeProvider.currentTimeMillis())
-                .thenReturn(
-                        0L,  // constructor
-                        0L + Health.SPAWN_COOLDOWN_MILLISECONDS,  // first damage()
-                        0L + Health.SPAWN_COOLDOWN_MILLISECONDS   // second damage()
-                );
-
         when(timeProvider.nanoTime())
                 .thenReturn(
                         0L,  // constructor
-                        0L,  // first damage()
-                        0L,  // updateLastDamageTime()
-                        0L + DAMAGE_COOLDOWN_NANOS,  // second damage() -- after damage cooldown
-                        0L + DAMAGE_COOLDOWN_NANOS   // updateLastDamageTime()
+                        0L + SPAWN_COOLDOWN_NANOS,  // first damage()
+                        0L + DAMAGE_COOLDOWN_NANOS, // first damage()
+                        0L, // updateLastDamageTime()
+                        0L + SPAWN_COOLDOWN_NANOS,  // second damage()
+                        0L + DAMAGE_COOLDOWN_NANOS, // second damage()
+                        0L // updateLastDamageTime()
+
                 );
 
         Health health = new Health(100, timeProvider);
@@ -192,7 +162,7 @@ class HealthTest {
 
     @Test
     void healWillNotExceedMaxHealth() {
-        when(timeProvider.currentTimeMillis()).thenReturn(0L);
+        when(timeProvider.nanoTime()).thenReturn(0L);
         when(timeProvider.nanoTime()).thenReturn(0L);
 
         Health health = new Health(50, 100, timeProvider);

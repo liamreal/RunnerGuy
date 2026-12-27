@@ -20,7 +20,7 @@ import com.liamreal.systems.EventSystem;
 
 import java.util.Collection;
 
-public class Model { 
+public class ArcadeModel { 
 	// static could be problematic as in this manages events for all models, however depending on which event,
 	// e.g. SpawnEvent, you are passing in an instance of an entity manager and an entity to run event on those, 
 	// i.e. add this entity to this model-specific entity manager
@@ -36,7 +36,7 @@ public class Model {
 	private final InventorySystem inventorySystem = new InventorySystem();
 	private final DisposableSystem disposableSystem = new DisposableSystem();
 	
-	public Model() {
+	public ArcadeModel() {
 		// out of bounds event for camera size
 		eventSystem.add(new OutOfBoundsEvent(new Vector2f(0, 0), new Vector2f(GameDisplay.getDisplayX(), GameDisplay.getDisplayY())));
 		// player bounds to keep player in camera
@@ -52,28 +52,12 @@ public class Model {
 		movementSystem.move(this.getEntities(), collisionSystem); // move w.r.t collisions (put null as collisionSystem arg to ignore collisions)
 		combatSystem.update(collisionSystem.getCurrentCollisions());
 		consumableSystem.consume(collisionSystem.getCurrentCollisions());
-
-		// System.out.println(collisionSystem.getCurrentCollisionsAsList()); // can use collisions for rest of systems
-		// System.out.println(entityManager.getEntityMap()); // can use collisions for rest of systems
-		// System.out.println(entityManager.getEntityMap().values()); // can use collisions for rest of systems
-
-
-		// test player one being disposed after losing all health
-		Entity playerOne = this.entityManager.getEntity(1);
-		if (playerOne != null) {
-			// System.out.println(playerOne.get(Health.class).getHealth()); // for player one!!!
-			// System.out.println(playerOne.get(Inventory.class).getItems());
-
-			if (playerOne.get(Health.class).getHealth() <= 0) {
-				playerOne.add(new Disposable());
-			}
-		}
-
 		inventorySystem.use(this.getEntities());
-
 		// entity cleanup for those to be removed
 		disposableSystem.dispose(entityManager);
+		// some condition that returns true once a level completed
 
+		//	otherwise return false (loop still going)
 		return false;
 	}
 
@@ -81,7 +65,6 @@ public class Model {
 	public EntityManager getBackgroundManager() { return this.backgroundManager; }
 	public Collection<Entity> getEntities() { return this.entityManager.getEntityMap().values(); }
 	public Collection<Entity> getBackground() { return this.backgroundManager.getEntityMap().values(); }
-
 }
 
 

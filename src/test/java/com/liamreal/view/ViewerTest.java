@@ -13,7 +13,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockedStatic;
 import com.liamreal.user.Config;
-import com.liamreal.game.Model;
+import com.liamreal.game.ArcadeModel;
 import java.awt.Dimension;
 import java.awt.Graphics;
 
@@ -45,7 +45,7 @@ public class ViewerTest {
 
     @Test
     public void testPreferredSize() {
-        Model world = new Model();
+        ArcadeModel world = new ArcadeModel();
 
         Viewer viewer = new Viewer(world);
 
@@ -57,7 +57,7 @@ public class ViewerTest {
 
     @Test
     public void testUpdateViewRepaints() {
-        Model world = new Model();
+        ArcadeModel world = new ArcadeModel();
 
         Viewer viewer = spy(new Viewer(world));
 
@@ -68,7 +68,7 @@ public class ViewerTest {
 
     @Test
     public void testPaintComponentWithNoEntities() {
-        Model world = new Model();
+        ArcadeModel world = new ArcadeModel();
 
         Viewer viewer = new Viewer(world);
 

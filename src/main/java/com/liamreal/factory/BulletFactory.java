@@ -14,19 +14,22 @@ import com.liamreal.ecs.Tag;
 import com.liamreal.graphics.SpriteSheet;
 import com.liamreal.physics.shapes.Circle;
 import com.liamreal.user.Config;
+import com.liamreal.util.Vector2f;
 
 public class BulletFactory {
     private static Config config = Config.getInstance();
     public static Entity createBullet(TextureManager textureManager, int damage) {    
         Entity bullet = new Entity(IDGenerator.next(), Tag.BULLET);
-        bullet.add(new Transform((GameDisplay.getDisplayX()/2.0) + 100, GameDisplay.getDisplayY()/2.0));
-        bullet.add(new Velocity(config.getGeneralMoveSpeed()));
+        bullet.add(new Transform(new Vector2f()));
+        Velocity velocity = new Velocity(config.getBulletMoveSpeed());
+        bullet.add(velocity);
+        velocity.setDirection(new Vector2f(0, -1));
         bullet.add(new SpriteRenderer(new SpriteSheet(
                 textureManager.getAsset("bullet.png"),
                 GameDisplay.getSpriteWidth(), 
                 GameDisplay.getSpriteHeight()
             ),
-            true
+            false
         ));
         bullet.add(new Collider(new Circle(bullet.get(Transform.class).getPosition(), BulletFactory.calculateEnemyColliderLength())));
         

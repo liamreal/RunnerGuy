@@ -6,6 +6,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 import java.util.ArrayList;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -24,6 +25,7 @@ import com.liamreal.util.Vector2f;
 
 class CombatSystemTest {
     private TimeProvider timeProvider;
+    private final long SPAWN_COOLDOWN_NANOS = TimeUnit.MILLISECONDS.toNanos(Health.SPAWN_COOLDOWN_MILLISECONDS);
     
     @BeforeEach
     void setUp() {
@@ -45,10 +47,10 @@ class CombatSystemTest {
 
     @Test
     void damage_DamagesOtherEntity_whenThisEntityHasDamageAndOtherHasHealth() {
-        when(timeProvider.currentTimeMillis())
+        when(timeProvider.nanoTime())
                 .thenReturn(
                         0L,  // constructor
-                        0L + Health.SPAWN_COOLDOWN_MILLISECONDS // damage()
+                        0L + this.SPAWN_COOLDOWN_NANOS // damage()
                 );
         Entity thisEntity = new Entity(1);
         thisEntity.add(new Damage(1));
@@ -87,12 +89,12 @@ class CombatSystemTest {
 
     @Test
     void update_damagesBothEntities_withRequiredComponents() {
-        when(timeProvider.currentTimeMillis())
+        when(timeProvider.nanoTime())
                 .thenReturn(
                         0L,  // constructor 1
                         0L,  // constructor 2
-                        0L + Health.SPAWN_COOLDOWN_MILLISECONDS,  // damage() 1
-                        0L + Health.SPAWN_COOLDOWN_MILLISECONDS   // damage() 2
+                        0L + this.SPAWN_COOLDOWN_NANOS,  // damage() 1
+                        0L + this.SPAWN_COOLDOWN_NANOS   // damage() 2
                 );
         // create 2 objects with both properties
         Entity thisEntity = this.createEntity(1, 1, 20, timeProvider);
@@ -116,12 +118,12 @@ class CombatSystemTest {
     //          HOWEVER this should cover other case as well since SystemUtils.execute runs both combinations
     @Test
     void update_damagesEntity_whenCombinationHasRequiredComponents() {
-        when(timeProvider.currentTimeMillis())
+        when(timeProvider.nanoTime())
                 .thenReturn(
                         0L,  // constructor 1
                         0L,  // constructor 2
-                        0L + Health.SPAWN_COOLDOWN_MILLISECONDS,  // damage() 1
-                        0L + Health.SPAWN_COOLDOWN_MILLISECONDS   // damage() 2
+                        0L + this.SPAWN_COOLDOWN_NANOS,  // damage() 1
+                        0L + this.SPAWN_COOLDOWN_NANOS   // damage() 2
                 );
         // create 2 objects with both properties, EXCEPT second one has no damage, so should not damage first
         Entity thisEntity = this.createEntity(1, 1, 20, timeProvider);
@@ -144,14 +146,14 @@ class CombatSystemTest {
     // this tests 3 entities total, two entities damaging one, and both damage causing to go below zero
     @Test
     void update_twoEntities_damageThirdEntity_withHealthGoingBelowZero() {
-        when(timeProvider.currentTimeMillis())
+        when(timeProvider.nanoTime())
                 .thenReturn(
                         0L,  // constructor 1
                         0L,  // constructor 2
                         0L,  // constructor 3
-                        0L + Health.SPAWN_COOLDOWN_MILLISECONDS,  // damage() 1
-                        0L + Health.SPAWN_COOLDOWN_MILLISECONDS,  // damage() 2
-                        0L + Health.SPAWN_COOLDOWN_MILLISECONDS   // damage() 3
+                        0L + this.SPAWN_COOLDOWN_NANOS,  // damage() 1
+                        0L + this.SPAWN_COOLDOWN_NANOS,  // damage() 2
+                        0L + this.SPAWN_COOLDOWN_NANOS   // damage() 3
                 );
         // create 2 objects with both properties, EXCEPT second one has no damage, so should not damage first
         Entity thisEntity = this.createEntity(1, 20, 20, timeProvider);
