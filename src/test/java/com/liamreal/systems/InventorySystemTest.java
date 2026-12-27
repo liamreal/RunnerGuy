@@ -11,7 +11,6 @@ import com.liamreal.components.items.Inventory;
 import com.liamreal.ecs.Entity;
 import com.liamreal.ecs.EntityManager;
 import com.liamreal.ecs.Tag;
-import com.liamreal.items.Item;
 import com.liamreal.items.AbstractItemTestHelper.*;
 
 class InventorySystemTest {
