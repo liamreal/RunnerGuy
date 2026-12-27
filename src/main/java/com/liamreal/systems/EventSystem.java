@@ -5,7 +5,7 @@ import java.util.Iterator;
 import java.util.List;
 
 import com.liamreal.ecs.EntityManager;
-import com.liamreal.ecs.Event;
+import com.liamreal.events.Event;
 
 public class EventSystem {
     private final List<Event> events;
