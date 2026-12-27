@@ -23,8 +23,10 @@ public class EventSystem {
         Iterator<Event> eventsIt = events.iterator();
         while(eventsIt.hasNext()) {
             Event e = eventsIt.next();
-            e.run(entityManager);
-            eventsIt.remove();
+            // only run if not complete
+            if (!e.isComplete()) { e.run(entityManager); }
+            // if complete remove
+            if (e.isComplete()) { eventsIt.remove(); }
         }
     }
 }

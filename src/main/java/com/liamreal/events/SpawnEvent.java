@@ -9,7 +9,6 @@ public class SpawnEvent extends AbstractEvent {
         this.entity = entity;
     }
     public void run(EntityManager entityManager) {
-        if (isComplete()) { return; }
         // spawn entity by adding to entity manager
         entityManager.tryAddEntity(entity);
         setComplete();
