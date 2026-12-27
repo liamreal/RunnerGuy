@@ -39,6 +39,7 @@ public class Model {
 	public Model() {
 		// out of bounds event for camera size
 		eventSystem.add(new OutOfBoundsEvent(new Vector2f(0, 0), new Vector2f(GameDisplay.getDisplayX(), GameDisplay.getDisplayY())));
+		// player bounds to keep player in camera
 		eventSystem.add(new PlayerBoundsEvent(new Vector2f(0, 0), new Vector2f(GameDisplay.getDisplayX(), GameDisplay.getDisplayY())));
 	}
 	
