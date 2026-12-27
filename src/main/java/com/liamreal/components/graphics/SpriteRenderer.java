@@ -14,6 +14,8 @@ public class SpriteRenderer implements Component {
         this.spriteSheet = spriteSheet;
         this.isAnimated = isAnimated;
     }
+    public int getSpriteWidth() { return this.spriteSheet.getSpriteWidth(); }
+    public int getSpriteHeight() { return this.spriteSheet.getSpriteHeight(); }
     // update texture when requested
     public void updateImage(BufferedImage image) { spriteSheet.updateImage(image); } 
     // get current animation, if not isAnimated returns 0

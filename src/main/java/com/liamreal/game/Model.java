@@ -2,11 +2,14 @@ package com.liamreal.game;
 
 import com.liamreal.components.cleanup.Disposable;
 import com.liamreal.components.combat.Health;
-import com.liamreal.components.items.Inventory;
+import com.liamreal.display.GameDisplay;
 import com.liamreal.ecs.Entity;
 import com.liamreal.ecs.EntityManager;
+import com.liamreal.events.OutOfBoundsEvent;
+import com.liamreal.events.PlayerBoundsEvent;
 import com.liamreal.physics.CollisionMatrix;
 import com.liamreal.systems.MovementSystem;
+import com.liamreal.util.Vector2f;
 import com.liamreal.systems.CollisionSystem;
 import com.liamreal.systems.InputSystem;
 import com.liamreal.systems.InventorySystem;
@@ -34,6 +37,9 @@ public class Model {
 	private final DisposableSystem disposableSystem = new DisposableSystem();
 	
 	public Model() {
+		// out of bounds event for camera size
+		eventSystem.add(new OutOfBoundsEvent(new Vector2f(0, 0), new Vector2f(GameDisplay.getDisplayX(), GameDisplay.getDisplayY())));
+		eventSystem.add(new PlayerBoundsEvent(new Vector2f(0, 0), new Vector2f(GameDisplay.getDisplayX(), GameDisplay.getDisplayY())));
 	}
 	
 	// This is the heart of the game , where the model takes in all the inputs ,decides the outcomes and then changes the model accordingly. 
@@ -47,12 +53,14 @@ public class Model {
 		consumableSystem.consume(collisionSystem.getCurrentCollisions());
 
 		// System.out.println(collisionSystem.getCurrentCollisionsAsList()); // can use collisions for rest of systems
+		// System.out.println(entityManager.getEntityMap()); // can use collisions for rest of systems
+		// System.out.println(entityManager.getEntityMap().values()); // can use collisions for rest of systems
 
 
 		// test player one being disposed after losing all health
 		Entity playerOne = this.entityManager.getEntity(1);
 		if (playerOne != null) {
-			System.out.println(playerOne.get(Health.class).getHealth()); // for player one!!!
+			// System.out.println(playerOne.get(Health.class).getHealth()); // for player one!!!
 			// System.out.println(playerOne.get(Inventory.class).getItems());
 
 			if (playerOne.get(Health.class).getHealth() <= 0) {
