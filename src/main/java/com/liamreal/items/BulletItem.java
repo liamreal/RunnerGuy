@@ -10,7 +10,7 @@ import com.liamreal.events.Event;
 import com.liamreal.events.SpawnEvent;
 import com.liamreal.factory.BulletFactory;
 import com.liamreal.game.GameLoop;
-import com.liamreal.models.ArcadeModel;
+import com.liamreal.models.Model;
 import com.liamreal.time.SystemTimeProvider;
 import com.liamreal.time.TimeProvider;
 
@@ -67,7 +67,7 @@ public class BulletItem extends AbstractItem {
         
         // add spawn event for bullet
         Event event = new SpawnEvent(bullet);
-        ArcadeModel.eventSystem.add(event);
+        Model.eventSystem.add(event);
 
         // reset last spawn to now
         this.updateLastSpawnTime();

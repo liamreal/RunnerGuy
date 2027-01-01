@@ -5,7 +5,7 @@ import java.awt.Dimension;
 import javax.swing.JPanel;
 
 import com.liamreal.graphics.Animation;
-import com.liamreal.models.ArcadeModel;
+import com.liamreal.models.Model;
 import com.liamreal.user.Config;
 import com.liamreal.systems.RenderSystem;
 
@@ -13,9 +13,9 @@ public class Viewer extends JPanel {
 	private final Config config = Config.getInstance();
 	private final Animation animation = new Animation();
 	private final RenderSystem renderSystem = new RenderSystem();
-	private final ArcadeModel world;
+	private final Model world;
 	 
-	public Viewer(ArcadeModel World) {
+	public Viewer(Model World) {
 		this.world=World;
 	}
 

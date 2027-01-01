@@ -12,18 +12,18 @@ import com.liamreal.factory.EnemyFactory;
 import com.liamreal.factory.PlayerFactory;
 import com.liamreal.factory.items.BulletItemFactory;
 import com.liamreal.factory.items.HealthItemFactory;
-import com.liamreal.models.ArcadeModel;
+import com.liamreal.models.Model;
 import com.liamreal.view.Viewer;
 import com.liamreal.user.Config;
 import com.liamreal.util.Vector2f;
 
 public class GameLoop implements Runnable {
-    private final ArcadeModel world;
+    private final Model world;
     private final Viewer canvas;
     public static final TextureManager textureManager = new TextureManager();
     private final LevelLoader levelLoader = new LevelLoader(textureManager);
 
-    public GameLoop(ArcadeModel world, Viewer canvas) {
+    public GameLoop(Model world, Viewer canvas) {
         this.world = world;
         this.canvas = canvas;
     }
