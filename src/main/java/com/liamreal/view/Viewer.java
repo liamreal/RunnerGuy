@@ -3,8 +3,9 @@ package com.liamreal.view;
 import java.awt.Graphics;
 import java.awt.Dimension;
 import javax.swing.JPanel;
-import com.liamreal.game.ArcadeModel;
+
 import com.liamreal.graphics.Animation;
+import com.liamreal.models.ArcadeModel;
 import com.liamreal.user.Config;
 import com.liamreal.systems.RenderSystem;
 

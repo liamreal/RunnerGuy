@@ -4,7 +4,7 @@ import java.awt.KeyboardFocusManager;
 
 import javax.swing.JFrame;
 import com.liamreal.game.GameLoop;
-import com.liamreal.game.ArcadeModel;
+import com.liamreal.models.ArcadeModel;
 import com.liamreal.view.Viewer;
 import com.liamreal.factory.ControllerFactory;
 import com.liamreal.controllers.Controller;

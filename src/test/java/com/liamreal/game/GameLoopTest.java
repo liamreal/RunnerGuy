@@ -6,6 +6,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.liamreal.ecs.IDGenerator;
+import com.liamreal.models.ArcadeModel;
 import com.liamreal.view.Viewer;
 
 import org.junit.jupiter.api.AfterEach;

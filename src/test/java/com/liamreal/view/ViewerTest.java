@@ -12,8 +12,10 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockedStatic;
+
+import com.liamreal.models.ArcadeModel;
 import com.liamreal.user.Config;
-import com.liamreal.game.ArcadeModel;
+
 import java.awt.Dimension;
 import java.awt.Graphics;
 

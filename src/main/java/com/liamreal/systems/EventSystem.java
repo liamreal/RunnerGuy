@@ -19,6 +19,10 @@ public class EventSystem {
         this.events.add(event);
     }
 
+    public void clear() {
+        this.events.clear();
+    }
+
     // run each event and remove it from the list
     public void run(EntityManager entityManager) {
         Iterator<Event> eventsIt = events.iterator();

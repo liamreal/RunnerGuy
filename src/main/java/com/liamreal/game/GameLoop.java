@@ -12,6 +12,7 @@ import com.liamreal.factory.EnemyFactory;
 import com.liamreal.factory.PlayerFactory;
 import com.liamreal.factory.items.BulletItemFactory;
 import com.liamreal.factory.items.HealthItemFactory;
+import com.liamreal.models.ArcadeModel;
 import com.liamreal.view.Viewer;
 import com.liamreal.user.Config;
 import com.liamreal.util.Vector2f;

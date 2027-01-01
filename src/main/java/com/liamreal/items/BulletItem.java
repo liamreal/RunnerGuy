@@ -9,8 +9,8 @@ import com.liamreal.ecs.Entity;
 import com.liamreal.events.Event;
 import com.liamreal.events.SpawnEvent;
 import com.liamreal.factory.BulletFactory;
-import com.liamreal.game.ArcadeModel;
 import com.liamreal.game.GameLoop;
+import com.liamreal.models.ArcadeModel;
 import com.liamreal.time.SystemTimeProvider;
 import com.liamreal.time.TimeProvider;
 

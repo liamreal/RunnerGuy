@@ -62,4 +62,19 @@ class EventSystemTest {
         // tag was never changed from what we set
         assertEquals(Tag.DEFAULT, entity.getTag());
     }
+
+    @Test
+    void run_doesNotRunEvents_whenEventSystemCleared() {
+        EventSystem eventSystem = new EventSystem();
+        EntityManager entityManager = new EntityManager();
+        Entity entity = new Entity(0, Tag.DEFAULT);
+        Event event = new TestPrecompletedSetPlayerTagEvent(entity);
+        eventSystem.add(event);
+        eventSystem.clear();
+
+        eventSystem.run(entityManager);
+
+        // tag was never changed since was cleared
+        assertEquals(Tag.DEFAULT, entity.getTag());
+    }
 }
